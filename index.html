@@ -45,7 +45,8 @@
   }
 
   /* Hero Header */
-  header {
+/* Убедитесь, что у header есть position: relative */
+header {
   position: relative;
   min-height: 360px;
   background-color: #060a14;
@@ -60,6 +61,19 @@
   padding: 2.5rem 2rem;
   overflow: hidden;
 }
+
+/* Жёстко ставим блок с 3 кнопками в правый верхний угол */
+header .header-actions,
+header .top-actions,
+header nav {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
   .header-bg-art {
     position: absolute;
     right: -24px;
