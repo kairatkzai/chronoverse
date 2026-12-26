@@ -6,29 +6,28 @@
 <title>ХроноВерс — 97 фильмов, сериалов и аниме о времени и реальности</title>
 <style>
   :root {
-    --bg: #060a14;
-    --bg-elev: #0c1426;
-    --bg-card: #10192e;
-    --bg-input: #09101e;
+    --bg: #070b14;
+    --bg-elev: #0d1424;
+    --bg-card: #111a2e;
+    --bg-input: #0a101d;
     --border: rgba(148, 163, 184, 0.16);
-    --border-strong: rgba(56, 189, 248, 0.44);
+    --border-strong: rgba(56, 189, 248, 0.42);
     --text: #f1f5f9;
     --text-soft: #cbd5e1;
     --text-muted: #8b9bb4;
     --cyan: #22d3ee;
-    --indigo: #818cf8;
     --violet: #a78bfa;
     --emerald: #34d399;
     --amber: #fbbf24;
     --rose: #fb7185;
     --radius: 14px;
-    --shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+    --shadow: 0 18px 48px rgba(0, 0, 0, 0.48);
   }
   *, *::before, *::after { box-sizing: border-box; }
   html, body {
     margin: 0;
     padding: 0;
-    background: radial-gradient(circle at 12% 0%, #10203d 0%, #060a14 50%), #060a14;
+    background: radial-gradient(circle at 12% 0%, #12213d 0%, #070b14 48%), #070b14;
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     line-height: 1.48;
@@ -44,136 +43,66 @@
     padding: 18px 18px 72px;
   }
 
-  /* Hero Header */
+  /* Header */
   .site-header {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(125deg, #060a14 0%, #0c162c 62%, #13112b 100%);
-    border: 1px solid rgba(56, 189, 248, 0.24);
-    border-radius: 20px;
-    padding: 26px 28px;
+    background: linear-gradient(135deg, rgba(17,26,46,0.92), rgba(11,18,33,0.92));
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px 20px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.06);
+    gap: 16px;
+    box-shadow: var(--shadow);
   }
-  .header-bg-art {
-    position: absolute;
-    right: -24px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 470px;
-    height: 290px;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.94;
-  }
-  .header-content,
-  .header-actions {
-    position: relative;
-    z-index: 2;
-  }
-  .header-content {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    min-width: 260px;
-    max-width: 620px;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .brand-logo-svg {
-    width: 76px;
-    height: 42px;
-    flex-shrink: 0;
-    filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.35));
+  .brand { display: flex; align-items: center; gap: 14px; min-width: 240px; }
+  .brand-logo {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: linear-gradient(135deg, #06b6d4, #6366f1 60%, #a855f7);
+    display: grid; place-items: center; font-size: 24px;
+    box-shadow: 0 0 24px rgba(34,211,238,0.28); flex-shrink: 0;
   }
   .brand h1 {
-    margin: 0;
-    font-size: clamp(1.85rem, 3.1vw, 2.45rem);
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    color: #ffffff;
-    line-height: 1.05;
+    margin: 0; font-size: clamp(1.35rem, 2.2vw, 1.75rem); font-weight: 800; letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #e0f2fe, #67e8f9 50%, #c4b5fd);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .brand h1 .brand-accent {
-    color: #22d3ee;
-    text-shadow: 0 0 22px rgba(34, 211, 238, 0.32);
-  }
-  .header-subtitle {
-    margin: 0;
-    font-size: 0.96rem;
-    line-height: 1.45;
-    color: #cbd5e1;
-    max-width: 460px;
-  }
-  .header-primary-btns {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 4px;
-  }
-  .header-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-    justify-content: flex-end;
-    align-self: flex-start;
-  }
-  @media (max-width: 900px) {
-    .site-header { padding: 20px 18px; }
-    .header-bg-art { right: -95px; opacity: 0.45; }
-    .header-actions { justify-content: flex-start; }
-  }
+  .brand p { margin: 2px 0 0; font-size: 0.85rem; color: var(--text-muted); }
+  .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
-  /* Classic Catalog Buttons */
+  /* Buttons */
   .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 9px 14px;
-    border-radius: 11px;
-    border: 1px solid var(--border);
-    background: rgba(15, 23, 42, 0.78);
-    color: var(--text-soft);
-    font-size: 0.84rem;
-    font-weight: 600;
-    cursor: pointer;
-    backdrop-filter: blur(6px);
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 13px; border-radius: 11px; border: 1px solid var(--border);
+    background: rgba(17, 26, 46, 0.9); color: var(--text-soft);
+    font-size: 0.83rem; font-weight: 600; cursor: pointer;
     transition: border-color .16s ease, background .16s ease, transform .14s ease, color .16s ease;
     white-space: nowrap;
   }
   .btn:hover:not(:disabled) {
-    border-color: var(--border-strong);
-    color: #fff;
-    background: rgba(25, 38, 66, 0.92);
-    transform: translateY(-1px);
+    border-color: var(--border-strong); color: #fff;
+    background: rgba(25, 38, 66, 0.96); transform: translateY(-1px);
   }
   .btn:disabled { opacity: 0.5; cursor: not-allowed; }
   .btn-primary {
     background: linear-gradient(135deg, #0891b2, #4f46e5);
-    border-color: rgba(103, 232, 249, 0.45);
-    color: #fff;
+    border-color: rgba(103,232,249,0.45); color: #fff;
   }
-  .btn-primary:hover:not(:disabled) {
-    background: linear-gradient(135deg, #06b6d4, #6366f1);
+  .btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, #06b6d4, #6366f1); }
+  .btn-random {
+    background: linear-gradient(135deg, rgba(168,85,247,0.28), rgba(236,72,153,0.24));
+    border-color: rgba(192,132,252,0.48); color: #f3e8ff;
+  }
+  .btn-guide {
+    background: rgba(52,211,153,0.14); border-color: rgba(52,211,153,0.42); color: #a7f3d0;
   }
   .btn-active {
-    background: rgba(34, 211, 238, 0.18) !important;
-    border-color: var(--cyan) !important;
-    color: #cffafe !important;
+    background: rgba(34,211,238,0.18) !important;
+    border-color: var(--cyan) !important; color: #cffafe !important;
   }
   .btn-danger {
-    color: #fecdd3;
-    border-color: rgba(251, 113, 133, 0.45);
-    background: rgba(251, 113, 133, 0.12);
+    color: #fecdd3; border-color: rgba(251,113,133,0.45); background: rgba(251,113,133,0.12);
   }
 
   .status-dot {
@@ -181,8 +110,8 @@
     background: #64748b; display: inline-block; flex-shrink: 0;
   }
   .status-dot.ready { background: var(--emerald); box-shadow: 0 0 8px rgba(52,211,153,0.7); }
-  .status-dot.loading { background: var(--amber); animation: cvPulse 1s infinite; }
-  @keyframes cvPulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.75)} }
+  .status-dot.loading { background: var(--amber); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.75)} }
 
   /* Dropdown */
   .dropdown { position: relative; }
@@ -283,7 +212,7 @@
   }
   table { width: 100%; border-collapse: collapse; min-width: 940px; font-size: 0.84rem; }
   thead th {
-    background: rgba(9, 16, 30, 0.95); color: var(--text-muted); font-weight: 700;
+    background: rgba(10, 16, 29, 0.95); color: var(--text-muted); font-weight: 700;
     font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em;
     text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); white-space: nowrap;
   }
@@ -392,7 +321,7 @@
   .card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
   .card-num {
     position: absolute; top: 18px; left: 18px; z-index: 4;
-    background: rgba(6,10,20,0.84); border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(7,11,20,0.84); border: 1px solid rgba(255,255,255,0.2);
     color: #fff; font-size: 0.72rem; font-weight: 800; padding: 2px 7px; border-radius: 7px;
   }
   .card-desc {
@@ -420,7 +349,7 @@
     position: relative; width: 100%; height: 640px; min-height: 460px;
     border-radius: 14px; overflow: hidden;
     border: 1px solid var(--border);
-    background: radial-gradient(circle at 50% 50%, rgba(34,211,238,0.08), rgba(6,10,20,0.96) 72%);
+    background: radial-gradient(circle at 50% 50%, rgba(34,211,238,0.08), rgba(7,11,20,0.96) 72%);
   }
   .graph-svg { width: 100%; height: 100%; display: block; }
   .graph-edge {
@@ -435,7 +364,7 @@
   .graph-node.is-selected circle, .graph-node:hover circle { stroke: #fff; stroke-width: 2.6; }
   .graph-info-card {
     position: absolute; left: 14px; bottom: 14px; max-width: min(360px, calc(100% - 28px));
-    background: rgba(12, 20, 38, 0.94); backdrop-filter: blur(8px);
+    background: rgba(13, 20, 36, 0.94); backdrop-filter: blur(8px);
     border: 1px solid var(--border-strong); border-radius: 13px; padding: 12px 14px;
     box-shadow: var(--shadow); z-index: 5; display: none;
   }
@@ -448,7 +377,7 @@
   }
   .drawer-backdrop-ov.open { display: flex; }
   .drawer {
-    width: min(465px, 100vw); height: 100%; background: #0a1222;
+    width: min(465px, 100vw); height: 100%; background: #0b1221;
     border-left: 1px solid var(--border-strong); padding: 18px; overflow-y: auto;
     display: flex; flex-direction: column; gap: 14px; box-shadow: -12px 0 40px rgba(0,0,0,0.6);
   }
@@ -497,93 +426,9 @@
   .modal-overlay.open { display: flex; }
   .modal-card {
     width: min(560px, 100%); max-height: 92vh; overflow-y: auto;
-    background: #0c1528; border: 1px solid var(--border-strong); border-radius: 18px;
+    background: #0d1527; border: 1px solid var(--border-strong); border-radius: 18px;
     padding: 18px; box-shadow: var(--shadow);
   }
-
-  /* Lightweight Game Animations */
-  @keyframes cvPopIn {
-    0% { opacity: 0.45; transform: scale(0.95); box-shadow: 0 0 0 rgba(34,211,238,0); }
-    65% { opacity: 1; transform: scale(1.015); box-shadow: 0 0 24px rgba(34,211,238,0.3); }
-    100% { opacity: 1; transform: scale(1); box-shadow: 0 0 12px rgba(34,211,238,0.15); }
-  }
-  @keyframes cvSlideIn {
-    0% { opacity: 0; transform: translateX(14px); }
-    100% { opacity: 1; transform: translateX(0); }
-  }
-  @keyframes cvSpin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-  }
-  @keyframes cvPulseDot {
-    0%, 100% { opacity: 0.35; transform: scale(0.9); }
-    50% { opacity: 1; transform: scale(1.08); }
-  }
-  .cv-random-card {
-    display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px;
-    padding: 10px; border-radius: 14px; border: 1px solid var(--border);
-    background: rgba(9, 16, 30, 0.65); transition: border-color .2s ease;
-  }
-  .cv-random-card.is-spinning {
-    opacity: 0.9;
-    border-color: rgba(129, 140, 248, 0.45);
-  }
-  .cv-random-card.is-reveal {
-    border-color: rgba(34, 211, 238, 0.62);
-    animation: cvPopIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-  .cv-dice-spin {
-    display: inline-block;
-    animation: cvSpin 0.42s linear infinite;
-  }
-  .cv-quiz-progress {
-    height: 5px; width: 100%; border-radius: 999px;
-    background: rgba(148,163,184,0.16); overflow: hidden; margin-bottom: 12px;
-  }
-  .cv-quiz-progress-bar {
-    height: 100%; border-radius: 999px;
-    background: linear-gradient(90deg, #22d3ee, #818cf8);
-    transition: width 0.28s ease;
-  }
-  .cv-quiz-step { animation: cvSlideIn 0.24s ease forwards; }
-  .cv-quiz-scan {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 10px; padding: 26px 12px; text-align: center;
-  }
-  .cv-scan-ring {
-    width: 38px; height: 38px; border-radius: 50%;
-    border: 3px solid rgba(34,211,238,0.2);
-    border-top-color: #22d3ee;
-    animation: cvSpin 0.7s linear infinite;
-  }
-  .cv-scan-text {
-    font-size: 0.88rem; font-weight: 600; color: var(--cyan);
-    animation: cvPulseDot 1s ease-in-out infinite;
-  }
-  .cv-quiz-res {
-    opacity: 0;
-    animation: cvSlideIn 0.28s ease forwards;
-  }
-  .cv-quiz-res.is-final-pick {
-    border-color: rgba(34, 211, 238, 0.92) !important;
-    background: rgba(34, 211, 238, 0.18) !important;
-    animation: cvPopIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
-    opacity: 1 !important;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .cv-random-card.is-reveal,
-    .cv-dice-spin,
-    .cv-quiz-step,
-    .cv-scan-ring,
-    .cv-scan-text,
-    .cv-quiz-res,
-    .cv-quiz-res.is-final-pick {
-      animation: none !important;
-      opacity: 1 !important;
-      transform: none !important;
-    }
-  }
-
   .input-row { display: flex; gap: 7px; align-items: center; }
   .tmdb-msg {
     margin-top: 9px; padding: 8px 11px; border-radius: 10px; font-size: 0.8rem;
@@ -612,6 +457,25 @@
   }
   .toast.show { display: block; }
 
+  /* Spotlight Tour */
+  .tour-overlay { position: fixed; inset: 0; z-index: 300; display: none; }
+  .tour-overlay.open { display: block; }
+  .tour-spotlight {
+    position: fixed; border-radius: 14px;
+    box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.78), 0 0 0 3px #22d3ee, 0 0 24px rgba(34,211,238,0.55);
+    pointer-events: none; transition: all .22s ease;
+  }
+  .tour-tooltip {
+    position: fixed; width: min(345px, calc(100vw - 24px));
+    background: #0f172a; border: 1px solid #22d3ee; border-radius: 15px;
+    padding: 14px; box-shadow: var(--shadow); z-index: 302;
+  }
+  .tour-arrow {
+    position: absolute; width: 14px; height: 14px; background: #0f172a;
+    border-left: 1px solid #22d3ee; border-top: 1px solid #22d3ee; transform: rotate(45deg);
+  }
+  .tour-arrow.top { top: -8px; left: 28px; }
+  .tour-arrow.bottom { bottom: -8px; left: 28px; transform: rotate(225deg); }
   .empty-state {
     text-align: center; padding: 48px 18px; color: var(--text-muted);
     background: var(--bg-elev); border: 1px solid var(--border); border-radius: 16px; margin-top: 12px;
@@ -619,7 +483,7 @@
 
   @media (max-width: 720px) {
     .app-shell { padding: 12px 10px 64px; }
-    .site-header { padding: 16px; }
+    .site-header { padding: 14px; }
     .view-toggle { margin-left: 0; width: 100%; justify-content: space-between; }
     .view-btn { flex: 1; text-align: center; }
     .graph-stage { height: 500px; }
@@ -628,71 +492,22 @@
 </head>
 <body>
 <div class="app-shell">
-  <!-- Hero Header -->
   <header class="site-header">
-    <svg class="header-bg-art" viewBox="0 0 470 290" fill="none" aria-hidden="true">
-      <defs>
-        <radialGradient id="bhGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#818cf8" stop-opacity="0.52"/>
-          <stop offset="45%" stop-color="#22d3ee" stop-opacity="0.22"/>
-          <stop offset="100%" stop-color="#060a14" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="diskGrad" x1="0%" y1="50%" x2="100%" y2="50%">
-          <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
-          <stop offset="28%" stop-color="#a78bfa" stop-opacity="0.9"/>
-          <stop offset="50%" stop-color="#fde68a" stop-opacity="0.96"/>
-          <stop offset="72%" stop-color="#818cf8" stop-opacity="0.88"/>
-          <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
-        </linearGradient>
-        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.88"/>
-          <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.9"/>
-          <stop offset="100%" stop-color="#818cf8" stop-opacity="0.65"/>
-        </linearGradient>
-      </defs>
-      <circle cx="322" cy="132" r="142" fill="url(#bhGlow)"/>
-      <circle cx="72" cy="42" r="1.4" fill="#e2e8f0" opacity="0.72"/>
-      <circle cx="148" cy="78" r="1.2" fill="#22d3ee" opacity="0.82"/>
-      <circle cx="204" cy="34" r="1.5" fill="#c4b5fd" opacity="0.6"/>
-      <circle cx="426" cy="52" r="1.3" fill="#fff" opacity="0.78"/>
-      <circle cx="118" cy="218" r="1.2" fill="#94a3b8" opacity="0.62"/>
-      <circle cx="438" cy="226" r="1.5" fill="#22d3ee" opacity="0.68"/>
-      <ellipse cx="322" cy="132" rx="76" ry="76" stroke="url(#ringGrad)" stroke-width="5" opacity="0.86"/>
-      <ellipse cx="322" cy="132" rx="90" ry="90" stroke="#818cf8" stroke-width="1.5" opacity="0.34"/>
-      <ellipse cx="322" cy="136" rx="188" ry="26" transform="rotate(-11 322 136)" fill="none" stroke="url(#diskGrad)" stroke-width="14" opacity="0.78"/>
-      <ellipse cx="322" cy="136" rx="160" ry="18" transform="rotate(-11 322 136)" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.66"/>
-      <circle cx="322" cy="132" r="65" fill="#050814"/>
-      <circle cx="322" cy="132" r="65" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-    </svg>
-
-    <div class="header-content">
-      <div class="brand">
-        <svg class="brand-logo-svg" viewBox="0 0 88 46" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="cvInfGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#22d3ee"/>
-              <stop offset="100%" stop-color="#818cf8"/>
-            </linearGradient>
-          </defs>
-          <path d="M24 38C14.6 38 7 31.3 7 23C7 14.7 14.6 8 24 8C34.2 8 40 16.5 44 23C48 29.5 53.8 38 64 38C73.4 38 81 31.3 81 23C81 14.7 73.4 8 64 8C53.8 8 48 16.5 44 23C40 29.5 34.2 38 24 38Z" stroke="url(#cvInfGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M24 38C14.6 38 7 31.3 7 23C7 14.7 14.6 8 24 8C34.2 8 40 16.5 44 23C48 29.5 53.8 38 64 38C73.4 38 81 31.3 81 23C81 14.7 73.4 8 64 8C53.8 8 48 16.5 44 23C40 29.5 34.2 38 24 38Z" stroke="#060a14" stroke-width="2" stroke-dasharray="3 4"/>
-          <polygon points="60,16 60,30 71,23" fill="#22d3ee"/>
-        </svg>
-        <h1>Хроно<span class="brand-accent">Верс</span></h1>
-      </div>
-      <p class="header-subtitle">97 фильмов, сериалов и аниме о времени, симуляциях и параллельных мирах</p>
-      <div class="header-primary-btns">
-        <button type="button" id="btn-quiz" class="btn btn-primary">🎯 Подобрать за 3 шага</button>
-        <button type="button" id="btn-random" class="btn" title="Горячая клавиша: R">🎲 Случайный выбор</button>
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">⏳</div>
+      <div>
+        <h1>ХроноВерс</h1>
+        <p>97 фильмов, сериалов и аниме о времени, симуляциях и параллельных мирах</p>
       </div>
     </div>
-
     <div class="header-actions">
-      <button type="button" id="btn-open-graph" class="btn">🕸️ Карта связей</button>
+      <button type="button" id="btn-quiz" class="btn btn-primary">🎯 Подобрать за 3 шага</button>
+      <button type="button" id="btn-random" class="btn btn-random" title="Горячая клавиша: R">🎲 Случайный выбор</button>
       <button type="button" id="btn-posters" class="btn" title="Настройка постеров и кэша">
         <span class="status-dot" id="tmdb-dot"></span>
-        <span>🖼️ Постеры</span>
+        <span id="tmdb-label">🖼️ Постеры</span>
       </button>
+      <button type="button" id="btn-guide" class="btn btn-guide">❓ Как пользоваться</button>
       <div class="dropdown" id="backup-dropdown">
         <button type="button" id="btn-backup" class="btn">⚙️ Списки и бэкап ▾</button>
         <div class="dropdown-menu">
@@ -780,7 +595,7 @@
 <div class="modal-overlay" id="random-ov">
   <div class="modal-card">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-      <h3 style="margin:0;font-size:1.1rem"><span id="rnd-header-dice" style="display:inline-block">🎲</span> Случайный выбор на вечер</h3>
+      <h3 style="margin:0;font-size:1.1rem">🎲 Случайный выбор на вечер</h3>
       <button type="button" class="drawer-close" id="random-close">×</button>
     </div>
     <div id="random-body"></div>
@@ -824,7 +639,7 @@
     <div id="tmdb-msg" class="tmdb-msg"></div>
     <div style="margin-top:12px;padding:11px;border-radius:12px;background:var(--bg-input);border:1px solid var(--border)">
       <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text-soft);margin-bottom:6px">
-        <span id="tmdb-stats">В кэше: 0 из 97</span>
+        <span id="tmdb-stats">В кэше: 0 из 97 • Сохранено в браузере</span>
         <span id="tmdb-pct">0%</span>
       </div>
       <div class="progress-track"><div class="progress-fill" id="tmdb-fill"></div></div>
@@ -857,10 +672,52 @@
   </div>
 </div>
 
+<!-- Interactive Spotlight Tour -->
+<div class="tour-overlay" id="tour-ov">
+  <div class="tour-spotlight" id="tour-spot"></div>
+  <div class="tour-tooltip" id="tour-tip">
+    <div class="tour-arrow top" id="tour-arrow"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.74rem;color:var(--cyan);font-weight:700;margin-bottom:4px">
+      <span id="tour-step-lbl">Шаг 1 из 6</span>
+      <button type="button" id="tour-skip" style="border:0;background:transparent;color:var(--text-muted);cursor:pointer;font-size:0.76rem">Пропустить ×</button>
+    </div>
+    <div id="tour-title" style="font-size:0.96rem;font-weight:800;color:#fff;margin-bottom:5px"></div>
+    <div id="tour-desc" style="font-size:0.81rem;color:var(--text-soft);line-height:1.45"></div>
+    <div class="progress-track" style="margin:10px 0 9px;height:5px"><div class="progress-fill" id="tour-bar"></div></div>
+    <label style="display:flex;align-items:center;gap:6px;font-size:0.74rem;color:var(--text-muted);margin-bottom:9px;cursor:pointer">
+      <input type="checkbox" id="tour-dont-show"> Не показывать при следующем входе
+    </label>
+    <div style="display:flex;justify-content:space-between;gap:8px">
+      <button type="button" id="tour-prev" class="btn" style="padding:7px 11px">← Назад</button>
+      <button type="button" id="tour-next" class="btn btn-primary" style="padding:7px 12px">Далее →</button>
+    </div>
+  </div>
+</div>
+
 <button type="button" id="to-top" class="to-top">↑ Наверх</button>
 <div id="toast" class="toast"></div>
 
 <script>
+/* ============================================================================
+   STATIC_POSTERS — ПУБЛИЧНЫЙ КЭШ ПОСТЕРОВ (ДЛЯ NETLIFY DROP И GITHUB PAGES)
+   ----------------------------------------------------------------------------
+   Как сделать так, чтобы ВСЕ 97 постеров открывались у любых посетителей
+   СРАЗУ и БЕЗ регистрации / ключа TMDB:
+
+   1. Откройте этот index.html у себя в браузере, нажмите кнопку «🖼️ Постеры»,
+      вставьте ваш ключ TMDB и дождитесь загрузки всех постеров.
+   2. В том же окне нажмите:
+        • «📋 Скопировать код для STATIC_POSTERS» (проще всего) — в буфер
+          скопируется готовая строка `const STATIC_POSTERS = { ... };`.
+        • Либо нажмите «💾 Экспорт кэша постеров (JSON)» и скопируйте объект
+          из поля `"posters"` внутри скачанного файла.
+   3. Откройте index.html в любом текстовом редакторе (Блокнот / VS Code) и
+      замените блок `const STATIC_POSTERS = { ... };` ниже на скопированный код.
+   4. Сохраните файл и загрузите index.html на Netlify Drop или GitHub Pages.
+      После этого все постеры будут открываться у всех посетителей мгновенно!
+
+   ВАЖНО: ваш личный ключ TMDB сюда НЕ попадает — только ссылки на постеры.
+   ============================================================================ */
 const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ */ };
 
 (function(){
@@ -1011,6 +868,7 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
     status: r[13] || ''
   }));
 
+  // Compute `similar` links automatically for Graph & Drawer connections
   CATALOG.forEach(item => {
     item.similar = CATALOG
       .filter(other => other.id !== item.id)
@@ -1034,11 +892,12 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
   const K_WT = 'chronoverse_pub_wt';
   const K_RAT = 'chronoverse_pub_rat';
   const K_NOTE = 'chronoverse_pub_note';
+  const K_GUIDE = 'chronoverse_pub_guide_seen';
   const K_TMDB_KEY = 'chronoverse_tmdb_key';
   const K_TMDB_CACHE = 'chronoverse_tmdb_posters_v1';
   const K_TMDB_Q = 'chronoverse_tmdb_quality';
 
-  // IndexedDB Poster Store (chronoverse_db / posters)
+  // === IndexedDB Poster Store (chronoverse_db / posters) ===
   const IDB_NAME = 'chronoverse_db';
   const IDB_STORE = 'posters';
 
@@ -1063,7 +922,8 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
       const db = await openPosterDB();
       await new Promise((resolve, reject) => {
         const tx = db.transaction(IDB_STORE, 'readonly');
-        const req = tx.objectStore(IDB_STORE).getAll();
+        const store = tx.objectStore(IDB_STORE);
+        const req = store.getAll();
         req.onsuccess = () => {
           (req.result || []).forEach(rec => {
             if (rec && rec.id != null) {
@@ -1123,6 +983,7 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
     } catch (e) {}
   }
 
+  // State
   const state = {
     tab: 'all',
     search: '',
@@ -1157,7 +1018,10 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
       state.notes = JSON.parse(localStorage.getItem(K_NOTE) || '{}') || {};
       tmdb.key = localStorage.getItem(K_TMDB_KEY) || '';
       tmdb.quality = localStorage.getItem(K_TMDB_Q) || 'w342';
+
+      // 1. Сначала берём STATIC_POSTERS (если владелец зашил его в index.html)
       const baseStatic = (typeof STATIC_POSTERS === 'object' && STATIC_POSTERS) ? { ...STATIC_POSTERS } : {};
+      // 2. Поверх него накладываем локальный кэш из localStorage
       const lsCache = JSON.parse(localStorage.getItem(K_TMDB_CACHE) || '{}') || {};
       tmdb.cache = { ...baseStatic, ...lsCache };
     } catch (e) {}
@@ -1182,6 +1046,7 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
     await idbSavePoster(id, entry);
   }
 
+  // Helpers
   const esc = s => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
   const rClass = v => v >= 8.0 ? 'r-high' : v >= 7.0 ? 'r-mid' : 'r-low';
   const mindLabel = m => m <= 2 ? 'Лёгкий' : m === 3 ? 'Средний' : m === 4 ? 'Запутанный' : 'Взрыв мозга';
@@ -1190,13 +1055,18 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
   function getCachedPosterUrl(item) {
     const c = tmdb.cache[item.id];
     if (!c) return '';
-    return c.customUrl || c.posterUrl || (c.poster_path ? tmdbUrl(c.poster_path) : '');
+    if (c.customUrl) return c.customUrl;
+    if (c.posterUrl) return c.posterUrl;
+    if (c.poster_path) return tmdbUrl(c.poster_path);
+    return '';
   }
 
   function getCachedBackdropUrl(item) {
     const c = tmdb.cache[item.id];
     if (!c) return '';
-    return c.backdropUrl || (c.backdrop_path ? tmdbUrl(c.backdrop_path, 'w500') : '');
+    if (c.backdropUrl) return c.backdropUrl;
+    if (c.backdrop_path) return tmdbUrl(c.backdrop_path, 'w500');
+    return '';
   }
 
   function toast(msg) {
@@ -1220,27 +1090,32 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
 
   function populateTropeSelect() {
     const allTropes = [...new Set(CATALOG.flatMap(i => i.tropes))].sort((a,b) => a.localeCompare(b, 'ru'));
-    document.getElementById('trope-filter').innerHTML = `<option value="all">Механика: все</option>` + allTropes.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
+    const sel = document.getElementById('trope-filter');
+    sel.innerHTML = `<option value="all">Механика: все</option>` + allTropes.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
   }
 
   function getFiltered() {
     let list = CATALOG.filter(it => {
       if (state.tab === 'saved') { if (!state.saved.has(it.id)) return false; }
       else if (state.tab !== 'all' && it.category !== state.tab) return false;
+
       if (state.format !== 'all' && it.format !== state.format) return false;
       if (state.decade === '2020s' && it.year < 2020) return false;
       if (state.decade === '2010s' && (it.year < 2010 || it.year > 2019)) return false;
       if (state.decade === '2000s' && (it.year < 2000 || it.year > 2009)) return false;
       if (state.decade === 'classic' && it.year >= 2000) return false;
+
       if (state.actor && !it.actors.includes(state.actor)) return false;
       if (state.director && it.director !== state.director) return false;
       if (state.trope && !it.tropes.includes(state.trope)) return false;
       if (state.tropeSelect !== 'all' && !it.tropes.includes(state.tropeSelect)) return false;
       if (state.ostOnly && !it.ost) return false;
       if (state.hideWatched && state.watched.has(it.id)) return false;
+
       if (state.mind === '1-2' && it.mind > 2) return false;
       if (state.mind === '3' && it.mind !== 3) return false;
       if (state.mind === '4-5' && it.mind < 4) return false;
+
       if (state.search.trim()) {
         const q = state.search.toLowerCase();
         const hay = `${it.title} ${it.orig} ${it.director} ${it.actors.join(' ')} ${it.tropes.join(' ')} ${it.desc}`.toLowerCase();
@@ -1258,6 +1133,7 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
     return list;
   }
 
+  // Rendering
   function renderTabs() {
     const keys = ['all','romance','time','sim','quantum','alt','series','anime','saved'];
     const bar = document.getElementById('tabs-bar');
@@ -1266,7 +1142,10 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
       const cnt = k === 'all' ? CATALOG.length : k === 'saved' ? state.saved.size : CATALOG.filter(i => i.category === k).length;
       return `<button type="button" class="tab-btn ${state.tab === k ? 'active' : ''}" data-tab="${k}">${m.icon} ${m.label} <span class="tab-count">${cnt}</span></button>`;
     }).join('');
-    bar.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => { state.tab = b.dataset.tab; render(); }));
+    bar.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => {
+      state.tab = b.dataset.tab;
+      render();
+    }));
 
     const wtCount = state.watched.size;
     const pct = Math.round((wtCount / CATALOG.length) * 100);
@@ -1317,10 +1196,18 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
   }
 
   function resetAllFilters() {
-    state.tab = 'all'; state.search = ''; state.format = 'all'; state.decade = 'all';
-    state.mind = 'all'; state.tropeSelect = 'all'; state.sort = 'default';
-    state.ostOnly = false; state.hideWatched = false;
-    state.actor = ''; state.director = ''; state.trope = '';
+    state.tab = 'all';
+    state.search = '';
+    state.format = 'all';
+    state.decade = 'all';
+    state.mind = 'all';
+    state.tropeSelect = 'all';
+    state.sort = 'default';
+    state.ostOnly = false;
+    state.hideWatched = false;
+    state.actor = '';
+    state.director = '';
+    state.trope = '';
     document.getElementById('search-input').value = '';
     document.getElementById('format-filter').value = 'all';
     document.getElementById('decade-filter').value = 'all';
@@ -1351,44 +1238,60 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
       <th>Механики</th>
       <th>Отметки</th>
     </tr></thead><tbody>${list.map((it, idx) => {
-      const fav = state.saved.has(it.id), wt = state.watched.has(it.id), rat = state.ratings[it.id] || 0;
-      return `<tr class="${wt ? 'is-watched' : ''}" data-open="${it.id}">
+      const fav = state.saved.has(it.id);
+      const wt = state.watched.has(it.id);
+      const rat = state.ratings[it.id] || 0;
+      return `<tr ${idx === 0 ? 'id="first-item-target"' : ''} class="${wt ? 'is-watched' : ''}" data-open="${it.id}">
         <td class="num-cell">${idx + 1}</td>
-        <td><div class="title-cell">${posterHtml(it, 'sm')}<div>
-          <div class="work-title">${esc(it.title)}</div>
-          <div class="work-orig">${esc(it.orig)}</div>
-          <div class="work-meta-line">
-            <span class="tag-btn" style="cursor:default">${esc(it.format)}</span>
-            ${it.status ? `<span class="status-pill">${esc(it.status)}</span>` : ''}
-            ${it.ost ? '<span class="ost-badge">🎵 OST</span>' : ''}
-            ${rat ? `<span style="font-size:0.74rem;color:var(--amber);font-weight:700">Моя: ${'★'.repeat(rat)}</span>` : ''}
+        <td>
+          <div class="title-cell">
+            ${posterHtml(it, 'sm')}
+            <div>
+              <div class="work-title">${esc(it.title)}</div>
+              <div class="work-orig">${esc(it.orig)}</div>
+              <div class="work-meta-line">
+                <span class="tag-btn" style="cursor:default">${esc(it.format)}</span>
+                ${it.status ? `<span class="status-pill">${esc(it.status)}</span>` : ''}
+                ${it.ost ? '<span class="ost-badge">🎵 OST</span>' : ''}
+                ${rat ? `<span style="font-size:0.74rem;color:var(--amber);font-weight:700">Моя: ${'★'.repeat(rat)}</span>` : ''}
+              </div>
+            </div>
           </div>
-        </div></div></td>
+        </td>
         <td style="white-space:nowrap;color:var(--text-soft)">${esc(it.yearDisplay)}</td>
-        <td><div style="display:flex;flex-direction:column;gap:4px">
-          <span class="r-pill ${rClass(it.kp)}">КП ${it.kp.toFixed(1)}</span>
-          <span class="r-pill ${rClass(it.imdb)}">IMDb ${it.imdb.toFixed(1)}</span>
-        </div></td>
+        <td>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <span class="r-pill ${rClass(it.kp)}">КП ${it.kp.toFixed(1)}</span>
+            <span class="r-pill ${rClass(it.imdb)}">IMDb ${it.imdb.toFixed(1)}</span>
+          </div>
+        </td>
         <td><span class="mind-pill">🧠 ${it.mind}/5</span></td>
-        <td style="max-width:220px"><div class="tag-list">
-          <button type="button" class="tag-btn dir ${state.director === it.director ? 'active' : ''}" data-filter-type="director" data-filter-val="${esc(it.director)}">🎬 ${esc(it.director)}</button>
-          ${it.actors.map(a => `<button type="button" class="tag-btn ${state.actor === a ? 'active' : ''}" data-filter-type="actor" data-filter-val="${esc(a)}">${esc(a)}</button>`).join('')}
-        </div></td>
-        <td style="max-width:170px"><div class="tag-list">
-          ${it.tropes.map(t => `<button type="button" class="tag-btn trope ${state.trope === t ? 'active' : ''}" data-filter-type="trope" data-filter-val="${esc(t)}">${esc(t)}</button>`).join('')}
-        </div></td>
-        <td><div class="row-actions">
-          <button type="button" class="icon-btn ${fav ? 'on-fav' : ''}" data-fav="${it.id}" title="Хочу посмотреть">${fav ? '★' : '☆'}</button>
-          <button type="button" class="icon-btn ${wt ? 'on-wt' : ''}" data-wt="${it.id}" title="Просмотрено">${wt ? '👁' : '○'}</button>
-        </div></td>
+        <td style="max-width:220px">
+          <div class="tag-list">
+            <button type="button" class="tag-btn dir ${state.director === it.director ? 'active' : ''}" data-filter-type="director" data-filter-val="${esc(it.director)}">🎬 ${esc(it.director)}</button>
+            ${it.actors.map(a => `<button type="button" class="tag-btn ${state.actor === a ? 'active' : ''}" data-filter-type="actor" data-filter-val="${esc(a)}">${esc(a)}</button>`).join('')}
+          </div>
+        </td>
+        <td style="max-width:170px">
+          <div class="tag-list">
+            ${it.tropes.map(t => `<button type="button" class="tag-btn trope ${state.trope === t ? 'active' : ''}" data-filter-type="trope" data-filter-val="${esc(t)}">${esc(t)}</button>`).join('')}
+          </div>
+        </td>
+        <td>
+          <div class="row-actions">
+            <button type="button" class="icon-btn ${fav ? 'on-fav' : ''}" data-fav="${it.id}" title="Хочу посмотреть">${fav ? '★' : '☆'}</button>
+            <button type="button" class="icon-btn ${wt ? 'on-wt' : ''}" data-wt="${it.id}" title="Просмотрено">${wt ? '👁' : '○'}</button>
+          </div>
+        </td>
       </tr>`;
     }).join('')}</tbody></table></div>`;
   }
 
   function renderGrid(list) {
     return `<div class="grid-wrap">${list.map((it, idx) => {
-      const fav = state.saved.has(it.id), wt = state.watched.has(it.id);
-      return `<article class="card" data-open="${it.id}">
+      const fav = state.saved.has(it.id);
+      const wt = state.watched.has(it.id);
+      return `<article ${idx === 0 ? 'id="first-item-target"' : ''} class="card" data-open="${it.id}">
         <span class="card-num">#${idx + 1}</span>
         ${posterHtml(it, 'banner')}
         <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center">
@@ -1414,15 +1317,21 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
     }).join('')}</div>`;
   }
 
+  // === Interactive Relationship Graph ===
   function renderGraph(list) {
     const area = document.getElementById('content-area');
     const isFiltered = list.length < CATALOG.length;
     const catKeys = ['romance','time','sim','quantum','alt','series','anime'];
-    const legendHtml = catKeys.map(k => `<span class="graph-legend-item"><span class="graph-legend-dot" style="background:${CAT_META[k].color}"></span>${CAT_META[k].label}</span>`).join('');
+    const legendHtml = catKeys.map(k =>
+      `<span class="graph-legend-item"><span class="graph-legend-dot" style="background:${CAT_META[k].color}"></span>${CAT_META[k].label}</span>`
+    ).join('');
 
     area.innerHTML = `<div class="graph-panel">
       <div class="graph-toolbar">
-        <div><strong>🕸️ Карта связей</strong> — показано <strong>${list.length}</strong> из ${CATALOG.length} работ. <span style="color:var(--text-muted)">Наведите или нажмите на узел для подсветки связей.</span></div>
+        <div>
+          <strong>🕸️ Карта связей</strong> — показано <strong>${list.length}</strong> из ${CATALOG.length} работ.
+          <span style="color:var(--text-muted)">Наведите или нажмите на узел для подсветки связей.</span>
+        </div>
         <div style="display:flex;gap:8px;align-items:center">
           ${isFiltered ? `<button type="button" class="btn btn-primary" id="graph-show-all">Показать все связи (97 работ)</button>` : ''}
           <button type="button" class="btn" id="graph-clear-sel">Сбросить выделение</button>
@@ -1447,7 +1356,10 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
       const clusterCenters = {};
       catKeys.forEach((k, idx) => {
         const ang = (idx / catKeys.length) * Math.PI * 2 - Math.PI / 2;
-        clusterCenters[k] = { x: cx + Math.cos(ang) * 355, y: cy + Math.sin(ang) * 205 };
+        clusterCenters[k] = {
+          x: cx + Math.cos(ang) * 355,
+          y: cy + Math.sin(ang) * 205
+        };
       });
 
       const byCat = {};
@@ -1460,8 +1372,12 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
         if (!items.length) return;
         const center = list.length <= 24 ? { x: cx, y: cy } : (clusterCenters[cat] || { x: cx, y: cy });
         items.forEach((it, idx) => {
-          const ring = list.length <= 24 ? 145 + (idx % 3) * 75 : (idx < 6 ? 56 : idx < 15 ? 96 : 132);
-          const ang = list.length <= 24 ? (idx / items.length) * Math.PI * 2 - Math.PI / 2 : (idx / Math.max(1, items.length)) * Math.PI * 2;
+          const ring = list.length <= 24
+            ? 145 + (idx % 3) * 75
+            : (idx < 6 ? 56 : idx < 15 ? 96 : 132);
+          const ang = list.length <= 24
+            ? (idx / items.length) * Math.PI * 2 - Math.PI / 2
+            : (idx / Math.max(1, items.length)) * Math.PI * 2;
           const x = Math.max(58, Math.min(W - 58, center.x + Math.cos(ang) * ring * 1.15));
           const y = Math.max(46, Math.min(H - 46, center.y + Math.sin(ang) * ring * 0.85));
           const n = { it, x, y, color: (CAT_META[cat] || CAT_META.time).color };
@@ -1470,55 +1386,79 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
         });
       });
 
-      const edgeSet = new Set(), edges = [];
+      const edgeSet = new Set();
+      const edges = [];
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
           const a = nodes[i].it, b = nodes[j].it;
-          if (a.similar.includes(b.id) || b.similar.includes(a.id) || a.tropes.some(t => b.tropes.includes(t))) {
+          const isSim = a.similar.includes(b.id) || b.similar.includes(a.id);
+          const sharedTrope = a.tropes.some(t => b.tropes.includes(t));
+          if (isSim || sharedTrope) {
             const key = `${a.id}-${b.id}`;
-            if (!edgeSet.has(key)) { edgeSet.add(key); edges.push({ a: nodes[i], b: nodes[j] }); }
+            if (!edgeSet.has(key)) {
+              edgeSet.add(key);
+              edges.push({ a: nodes[i], b: nodes[j], strong: isSim });
+            }
           }
         }
       }
 
-      svg.innerHTML = `<g id="g-edges">${edges.map(e => `<line class="graph-edge" data-a="${e.a.it.id}" data-b="${e.b.it.id}" x1="${e.a.x.toFixed(1)}" y1="${e.a.y.toFixed(1)}" x2="${e.b.x.toFixed(1)}" y2="${e.b.y.toFixed(1)}"/>`).join('')}</g>` +
-        `<g id="g-nodes">${nodes.map(n => {
-          const lbl = n.it.title.length > 16 ? n.it.title.slice(0, 15) + '…' : n.it.title;
-          const r = 7.5 + n.it.mind * 1.1;
-          return `<g class="graph-node" data-nid="${n.it.id}" transform="translate(${n.x.toFixed(1)},${n.y.toFixed(1)})">
-            <circle r="${r.toFixed(1)}" fill="${n.color}" fill-opacity="0.34" stroke="${n.color}" stroke-width="1.6"/>
-            <text y="${(r + 11).toFixed(1)}" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600" style="pointer-events:none;paint-order:stroke;stroke:#060a14;stroke-width:3px">${esc(lbl)}</text>
-          </g>`;
-        }).join('')}</g>`;
+      const edgeLines = edges.map((e, idx) =>
+        `<line class="graph-edge" data-idx="${idx}" data-a="${e.a.it.id}" data-b="${e.b.it.id}" x1="${e.a.x.toFixed(1)}" y1="${e.a.y.toFixed(1)}" x2="${e.b.x.toFixed(1)}" y2="${e.b.y.toFixed(1)}"/>`
+      ).join('');
+
+      const nodeMarkup = nodes.map(n => {
+        const lbl = n.it.title.length > 16 ? n.it.title.slice(0, 15) + '…' : n.it.title;
+        const r = 7.5 + n.it.mind * 1.1;
+        return `<g class="graph-node" data-nid="${n.it.id}" transform="translate(${n.x.toFixed(1)},${n.y.toFixed(1)})">
+          <circle r="${r.toFixed(1)}" fill="${n.color}" fill-opacity="0.34" stroke="${n.color}" stroke-width="1.6"/>
+          <text y="${(r + 11).toFixed(1)}" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600" style="pointer-events:none;paint-order:stroke;stroke:#070b14;stroke-width:3px">${esc(lbl)}</text>
+        </g>`;
+      }).join('');
+
+      svg.innerHTML = `<g id="g-edges">${edgeLines}</g><g id="g-nodes">${nodeMarkup}</g>`;
 
       function highlightNode(targetId) {
-        const allEdges = svg.querySelectorAll('.graph-edge');
-        const allNodes = svg.querySelectorAll('.graph-node');
+        const allEdgeEls = svg.querySelectorAll('.graph-edge');
+        const allNodeEls = svg.querySelectorAll('.graph-node');
         if (!targetId || !nodeMap.has(targetId)) {
-          allEdges.forEach(el => el.classList.remove('is-dim','is-hi'));
-          allNodes.forEach(el => el.classList.remove('is-dim','is-selected'));
+          allEdgeEls.forEach(el => el.classList.remove('is-dim', 'is-hi'));
+          allNodeEls.forEach(el => el.classList.remove('is-dim', 'is-selected'));
           infoCard.classList.remove('show');
           return;
         }
         const neighbors = new Set([targetId]);
-        allEdges.forEach(el => {
+        allEdgeEls.forEach(el => {
           const a = Number(el.dataset.a), b = Number(el.dataset.b);
-          if (a === targetId || b === targetId) { el.classList.add('is-hi'); el.classList.remove('is-dim'); neighbors.add(a); neighbors.add(b); }
-          else { el.classList.remove('is-hi'); el.classList.add('is-dim'); }
+          if (a === targetId || b === targetId) {
+            el.classList.add('is-hi');
+            el.classList.remove('is-dim');
+            neighbors.add(a);
+            neighbors.add(b);
+          } else {
+            el.classList.remove('is-hi');
+            el.classList.add('is-dim');
+          }
         });
-        allNodes.forEach(el => {
+        allNodeEls.forEach(el => {
           const nid = Number(el.dataset.nid);
           el.classList.toggle('is-selected', nid === targetId);
           el.classList.toggle('is-dim', !neighbors.has(nid));
         });
+
         const item = nodeMap.get(targetId).it;
-        infoCard.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
-          <div><div style="font-size:0.95rem;font-weight:800;color:#fff">${esc(item.title)}</div>
-          <div style="font-size:0.75rem;color:var(--text-muted)">${esc(item.orig)} • ${esc(item.yearDisplay)} • Связей: ${neighbors.size - 1}</div></div>
-          <span class="r-pill ${rClass(item.kp)}">КП ${item.kp.toFixed(1)}</span>
-        </div>
-        <div class="tag-list" style="margin:7px 0">${item.tropes.map(t => `<span class="tag-btn trope">${esc(t)}</span>`).join('')}</div>
-        <button type="button" class="btn btn-primary" style="width:100%;padding:7px" id="graph-open-drawer">Открыть подробности в панели →</button>`;
+        const relCount = neighbors.size - 1;
+        infoCard.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+            <div>
+              <div style="font-size:0.95rem;font-weight:800;color:#fff">${esc(item.title)}</div>
+              <div style="font-size:0.75rem;color:var(--text-muted)">${esc(item.orig)} • ${esc(item.yearDisplay)} • Связей на карте: ${relCount}</div>
+            </div>
+            <span class="r-pill ${rClass(item.kp)}">КП ${item.kp.toFixed(1)}</span>
+          </div>
+          <div class="tag-list" style="margin:7px 0">${item.tropes.map(t => `<span class="tag-btn trope">${esc(t)}</span>`).join('')}</div>
+          <button type="button" class="btn btn-primary" style="width:100%;padding:7px" id="graph-open-drawer">Открыть подробности в панели →</button>
+        `;
         infoCard.classList.add('show');
         document.getElementById('graph-open-drawer').addEventListener('click', () => openDrawer(targetId));
       }
@@ -1527,11 +1467,23 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
         const nid = Number(el.dataset.nid);
         el.addEventListener('mouseenter', () => { if (!state.selectedGraphId) highlightNode(nid); });
         el.addEventListener('mouseleave', () => { if (!state.selectedGraphId) highlightNode(null); });
-        el.addEventListener('click', e => { e.stopPropagation(); state.selectedGraphId = state.selectedGraphId === nid ? null : nid; highlightNode(state.selectedGraphId); });
+        el.addEventListener('click', e => {
+          e.stopPropagation();
+          state.selectedGraphId = state.selectedGraphId === nid ? null : nid;
+          highlightNode(state.selectedGraphId);
+        });
       });
-      document.getElementById('graph-clear-sel').addEventListener('click', () => { state.selectedGraphId = null; highlightNode(null); });
-      if (state.selectedGraphId && nodeMap.has(state.selectedGraphId)) highlightNode(state.selectedGraphId);
-      else state.selectedGraphId = null;
+
+      document.getElementById('graph-clear-sel').addEventListener('click', () => {
+        state.selectedGraphId = null;
+        highlightNode(null);
+      });
+
+      if (state.selectedGraphId && nodeMap.has(state.selectedGraphId)) {
+        highlightNode(state.selectedGraphId);
+      } else {
+        state.selectedGraphId = null;
+      }
     });
   }
 
@@ -1540,19 +1492,36 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
     document.getElementById('btn-ost').classList.toggle('btn-active', state.ostOnly);
     document.getElementById('btn-hide-wt').classList.toggle('btn-active', state.hideWatched);
     document.querySelectorAll('.view-btn').forEach(b => b.classList.toggle('active', b.dataset.view === state.view));
+
     const filtered = getFiltered();
     renderActiveFilters(filtered);
+
     const area = document.getElementById('content-area');
     if (!filtered.length) {
       area.innerHTML = `<div class="empty-state"><div style="font-size:2rem;margin-bottom:8px">🛸</div><div>По текущим фильтрам ничего не найдено.</div><button type="button" class="btn btn-primary" style="margin-top:12px" id="empty-reset">Сбросить фильтры</button></div>`;
       document.getElementById('empty-reset').addEventListener('click', resetAllFilters);
       return;
     }
-    if (state.view === 'graph') { renderGraph(filtered); return; }
+
+    if (state.view === 'graph') {
+      renderGraph(filtered);
+      return;
+    }
+
     area.innerHTML = state.view === 'table' ? renderTable(filtered) : renderGrid(filtered);
-    area.querySelectorAll('[data-filter-type]').forEach(btn => btn.addEventListener('click', e => { e.stopPropagation(); setTagFilter(btn.dataset.filterType, btn.dataset.filterVal); }));
-    area.querySelectorAll('[data-fav]').forEach(btn => btn.addEventListener('click', e => { e.stopPropagation(); toggleFav(Number(btn.dataset.fav)); }));
-    area.querySelectorAll('[data-wt]').forEach(btn => btn.addEventListener('click', e => { e.stopPropagation(); toggleWt(Number(btn.dataset.wt)); }));
+
+    area.querySelectorAll('[data-filter-type]').forEach(btn => btn.addEventListener('click', e => {
+      e.stopPropagation();
+      setTagFilter(btn.dataset.filterType, btn.dataset.filterVal);
+    }));
+    area.querySelectorAll('[data-fav]').forEach(btn => btn.addEventListener('click', e => {
+      e.stopPropagation();
+      toggleFav(Number(btn.dataset.fav));
+    }));
+    area.querySelectorAll('[data-wt]').forEach(btn => btn.addEventListener('click', e => {
+      e.stopPropagation();
+      toggleWt(Number(btn.dataset.wt));
+    }));
     area.querySelectorAll('[data-open]').forEach(el => el.addEventListener('click', () => openDrawer(Number(el.dataset.open))));
   }
 
@@ -1575,13 +1544,17 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
     state.drawerId = id;
     document.getElementById('d-title').textContent = it.title;
     document.getElementById('d-orig').textContent = `${it.orig} • ${it.yearDisplay} • ${it.format}${it.status ? ' • ' + it.status : ''}`;
-    const fav = state.saved.has(id), wt = state.watched.has(id), rat = state.ratings[id] || 0, note = state.notes[id] || '';
+    const fav = state.saved.has(id);
+    const wt = state.watched.has(id);
+    const rat = state.ratings[id] || 0;
+    const note = state.notes[id] || '';
     const q = encodeURIComponent(`${it.orig} soundtrack`);
     const qYt = encodeURIComponent(`${it.title} ${it.year} трейлер`);
     const qKp = encodeURIComponent(`${it.title} ${it.year}`);
     const qIm = encodeURIComponent(`${it.orig} ${it.year}`);
     const bdSrc = getCachedBackdropUrl(it);
     const bd = bdSrc ? `<div class="drawer-banner" style="background-image:url('${esc(bdSrc)}')"></div>` : '';
+
     const similar = (it.similar || []).map(sid => CATALOG.find(x => x.id === sid)).filter(Boolean);
 
     document.getElementById('drawer-body').innerHTML = `
@@ -1601,29 +1574,48 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
           <button type="button" class="btn" style="padding:6px;font-size:0.76rem" id="d-pick-poster">🔄 Подобрать другой постер</button>
         </div>
       </div>
-      <div class="drawer-section"><h4>О сюжете</h4><p style="margin:0;font-size:0.84rem;color:var(--text-soft)">${esc(it.desc)}</p></div>
-      <div class="drawer-section"><h4>Режиссёр, актёры и механики (кликабельно)</h4><div class="tag-list">
-        <button type="button" class="tag-btn dir" data-df="director" data-dv="${esc(it.director)}">🎬 ${esc(it.director)}</button>
-        ${it.actors.map(a => `<button type="button" class="tag-btn" data-df="actor" data-dv="${esc(a)}">${esc(a)}</button>`).join('')}
-        ${it.tropes.map(t => `<button type="button" class="tag-btn trope" data-df="trope" data-dv="${esc(t)}">${esc(t)}</button>`).join('')}
-      </div></div>
-      <div class="drawer-section"><h4>Трейлер, базы и саундтреки</h4><div class="link-grid">
-        <a class="ext-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${qYt}">▶ Трейлер YouTube</a>
-        <button type="button" class="ext-btn" id="d-share">🔗 Поделиться</button>
-        <a class="ext-btn" target="_blank" rel="noopener" href="https://www.kinopoisk.ru/index.php?kp_query=${qKp}">Кинопоиск</a>
-        <a class="ext-btn" target="_blank" rel="noopener" href="https://www.imdb.com/find/?q=${qIm}">IMDb</a>
-        <a class="ext-btn" target="_blank" rel="noopener" href="https://open.spotify.com/search/${q}">Spotify OST</a>
-        <a class="ext-btn" target="_blank" rel="noopener" href="https://music.apple.com/search?term=${q}">Apple Music OST</a>
-        <a class="ext-btn" target="_blank" rel="noopener" href="https://music.youtube.com/search?q=${q}">YouTube Music</a>
-        <a class="ext-btn" target="_blank" rel="noopener" href="https://music.yandex.ru/search?text=${q}">Яндекс Музыка</a>
-      </div></div>
-      <div class="drawer-section"><h4>Личная оценка и заметки</h4>
+
+      <div class="drawer-section">
+        <h4>О сюжете</h4>
+        <p style="margin:0;font-size:0.84rem;color:var(--text-soft)">${esc(it.desc)}</p>
+      </div>
+
+      <div class="drawer-section">
+        <h4>Режиссёр, актёры и механики (кликабельно)</h4>
+        <div class="tag-list">
+          <button type="button" class="tag-btn dir" data-df="director" data-dv="${esc(it.director)}">🎬 ${esc(it.director)}</button>
+          ${it.actors.map(a => `<button type="button" class="tag-btn" data-df="actor" data-dv="${esc(a)}">${esc(a)}</button>`).join('')}
+          ${it.tropes.map(t => `<button type="button" class="tag-btn trope" data-df="trope" data-dv="${esc(t)}">${esc(t)}</button>`).join('')}
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <h4>Трейлер, базы и саундтреки</h4>
+        <div class="link-grid">
+          <a class="ext-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${qYt}">▶ Трейлер YouTube</a>
+          <button type="button" class="ext-btn" id="d-share">🔗 Поделиться</button>
+          <a class="ext-btn" target="_blank" rel="noopener" href="https://www.kinopoisk.ru/index.php?kp_query=${qKp}">Кинопоиск</a>
+          <a class="ext-btn" target="_blank" rel="noopener" href="https://www.imdb.com/find/?q=${qIm}">IMDb</a>
+          <a class="ext-btn" target="_blank" rel="noopener" href="https://open.spotify.com/search/${q}">Spotify OST</a>
+          <a class="ext-btn" target="_blank" rel="noopener" href="https://music.apple.com/search?term=${q}">Apple Music OST</a>
+          <a class="ext-btn" target="_blank" rel="noopener" href="https://music.youtube.com/search?q=${q}">YouTube Music</a>
+          <a class="ext-btn" target="_blank" rel="noopener" href="https://music.yandex.ru/search?text=${q}">Яндекс Музыка</a>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <h4>Личная оценка и заметки</h4>
         <div class="star-row">${[1,2,3,4,5].map(n => `<button type="button" class="star-btn ${n <= rat ? 'on' : ''}" data-star="${n}">★</button>`).join('')}</div>
         <textarea class="note-area" id="d-note" placeholder="Напишите пару слов о впечатлениях...">${esc(note)}</textarea>
       </div>
-      <div class="drawer-section"><h4>Похожие работы</h4><div style="display:flex;flex-direction:column;gap:6px">
-        ${similar.map(s => `<button type="button" class="btn" style="justify-content:space-between" data-sim="${s.id}"><span>${esc(s.title)} (${s.year})</span><span style="color:var(--emerald)">КП ${s.kp.toFixed(1)}</span></button>`).join('')}
-      </div></div>`;
+
+      <div class="drawer-section">
+        <h4>Похожие работы</h4>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          ${similar.map(s => `<button type="button" class="btn" style="justify-content:space-between" data-sim="${s.id}"><span>${esc(s.title)} (${s.year})</span><span style="color:var(--emerald)">КП ${s.kp.toFixed(1)}</span></button>`).join('')}
+        </div>
+      </div>
+    `;
 
     document.getElementById('d-fav').addEventListener('click', () => toggleFav(id));
     document.getElementById('d-wt').addEventListener('click', () => toggleWt(id));
@@ -1631,17 +1623,27 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
     document.getElementById('d-share').addEventListener('click', () => shareText(`«${it.title}» (${it.yearDisplay}) — КП ${it.kp.toFixed(1)}, IMDb ${it.imdb.toFixed(1)}\n${it.desc}`));
     document.getElementById('d-note').addEventListener('input', e => { state.notes[id] = e.target.value; saveState(); });
     document.querySelectorAll('[data-star]').forEach(b => b.addEventListener('click', () => {
-      const n = Number(b.dataset.star); state.ratings[id] = state.ratings[id] === n ? 0 : n; saveState(); render(); openDrawer(id);
+      const n = Number(b.dataset.star);
+      state.ratings[id] = state.ratings[id] === n ? 0 : n;
+      saveState(); render(); openDrawer(id);
     }));
-    document.querySelectorAll('[data-df]').forEach(b => b.addEventListener('click', () => { closeDrawer(); setTagFilter(b.dataset.df, b.dataset.dv); }));
+    document.querySelectorAll('[data-df]').forEach(b => b.addEventListener('click', () => {
+      closeDrawer(); setTagFilter(b.dataset.df, b.dataset.dv);
+    }));
     document.querySelectorAll('[data-sim]').forEach(b => b.addEventListener('click', () => openDrawer(Number(b.dataset.sim))));
+
     document.getElementById('drawer-ov').classList.add('open');
   }
   function closeDrawer() { document.getElementById('drawer-ov').classList.remove('open'); state.drawerId = null; }
 
+  // Share & Clipboard
   function copyText(txt, okMsg = 'Скопировано!') {
     const ta = document.createElement('textarea');
-    ta.value = txt; document.body.appendChild(ta); ta.select();
+    ta.value = txt;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
     try { document.execCommand('copy'); toast(okMsg); } catch (e) { toast('Не удалось скопировать'); }
     ta.remove();
   }
@@ -1650,150 +1652,84 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
     else copyText(txt, 'Текст скопирован для отправки!');
   }
 
-  // Random Picker with roulette animation & spinning dice (header + "Ещё раз" button)
-  let randomTimer = null;
+  // Random picker
   function openRandom() {
-    if (randomTimer) { clearTimeout(randomTimer); randomTimer = null; }
     const pool = getFiltered();
     const list = pool.length ? pool : CATALOG;
-    const finalItem = list[Math.floor(Math.random() * list.length)];
-    const body = document.getElementById('random-body');
-    const ov = document.getElementById('random-ov');
-    const headerDice = document.getElementById('rnd-header-dice');
-    ov.classList.add('open');
-
-    const renderRandomCard = (it, spinning) => {
-      if (headerDice) headerDice.classList.toggle('cv-dice-spin', spinning);
-      body.innerHTML = `<div class="cv-random-card ${spinning ? 'is-spinning' : 'is-reveal'}">
+    const it = list[Math.floor(Math.random() * list.length)];
+    document.getElementById('random-body').innerHTML = `
+      <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:12px">
         ${posterHtml(it, 'lg')}
-        <div style="flex:1;min-width:0">
+        <div>
           <div style="font-size:1.1rem;font-weight:800;color:#fff">${esc(it.title)}</div>
           <div style="font-size:0.8rem;color:var(--text-muted);margin:3px 0 6px">${esc(it.orig)} • ${esc(it.yearDisplay)}</div>
           <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px">
             <span class="r-pill ${rClass(it.kp)}">КП ${it.kp.toFixed(1)}</span>
             <span class="mind-pill">🧠 ${it.mind}/5</span>
           </div>
-          <p style="font-size:0.82rem;color:var(--text-soft);margin:0">${spinning ? 'Перемешиваем вселенную…' : esc(it.desc)}</p>
+          <p style="font-size:0.82rem;color:var(--text-soft);margin:0">${esc(it.desc)}</p>
         </div>
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end">
-        <button type="button" class="btn" id="rnd-again" ${spinning ? 'disabled' : ''}>
-          <span class="${spinning ? 'cv-dice-spin' : ''}">🎲</span> Ещё раз
-        </button>
-        <button type="button" class="btn btn-primary" id="rnd-open" ${spinning ? 'disabled' : ''}>Открыть подробности</button>
+        <button type="button" class="btn" id="rnd-again">🎲 Ещё раз</button>
+        <button type="button" class="btn btn-primary" id="rnd-open">Открыть подробности</button>
       </div>`;
-
-      if (!spinning) {
-        document.getElementById('rnd-again').addEventListener('click', openRandom);
-        document.getElementById('rnd-open').addEventListener('click', () => { ov.classList.remove('open'); openDrawer(it.id); });
-      }
-    };
-
-    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion || list.length <= 1) { renderRandomCard(finalItem, false); return; }
-
-    const delays = [60, 70, 85, 105, 130, 165, 200];
-    let step = 0;
-    const tick = () => {
-      if (!ov.classList.contains('open')) {
-        if (headerDice) headerDice.classList.remove('cv-dice-spin');
-        randomTimer = null;
-        return;
-      }
-      if (step < delays.length) {
-        renderRandomCard(list[Math.floor(Math.random() * list.length)], true);
-        randomTimer = setTimeout(tick, delays[step++]);
-      } else {
-        randomTimer = null;
-        renderRandomCard(finalItem, false);
-      }
-    };
-    tick();
+    document.getElementById('rnd-again').addEventListener('click', openRandom);
+    document.getElementById('rnd-open').addEventListener('click', () => {
+      document.getElementById('random-ov').classList.remove('open');
+      openDrawer(it.id);
+    });
+    document.getElementById('random-ov').classList.add('open');
   }
 
-  // 3-Step Quiz with progress bar, slide transitions, scan pause & final pick flash
+  // 3-Step Quiz
   const quiz = { step: 1, mood: '', format: '', mind: '' };
-  let quizTimer = null;
-  function openQuiz() {
-    if (quizTimer) { clearTimeout(quizTimer); quizTimer = null; }
-    quiz.step = 1;
-    renderQuiz();
-    document.getElementById('quiz-ov').classList.add('open');
-  }
+  function openQuiz() { quiz.step = 1; renderQuiz(); document.getElementById('quiz-ov').classList.add('open'); }
   function renderQuiz() {
     const body = document.getElementById('quiz-body');
-    const pct = quiz.step === 1 ? 33 : quiz.step === 2 ? 66 : 100;
-    const progressHtml = `<div class="cv-quiz-progress"><div class="cv-quiz-progress-bar" style="width:${pct}%"></div></div>`;
-
     if (quiz.step === 1) {
-      body.innerHTML = `${progressHtml}<div class="cv-quiz-step">
-        <p style="font-size:0.86rem;color:var(--text-soft);margin:0 0 10px">Шаг 1 из 3 — Какое сейчас настроение?</p>
+      body.innerHTML = `<p style="font-size:0.86rem;color:var(--text-soft);margin:0 0 10px">Шаг 1 из 3 — Какое сейчас настроение?</p>
         <div style="display:grid;gap:7px">
           <button class="btn" data-m="romance">💞 Романтика и тёплая грусть</button>
           <button class="btn" data-m="time">⏳ Временные петли и фантастика</button>
           <button class="btn" data-m="sim">💻 Симуляции и реальность</button>
           <button class="btn" data-m="quantum">⚛️ Параллельные миры</button>
-        </div>
-      </div>`;
+        </div>`;
       body.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { quiz.mood = b.dataset.m; quiz.step = 2; renderQuiz(); }));
     } else if (quiz.step === 2) {
-      body.innerHTML = `${progressHtml}<div class="cv-quiz-step">
-        <p style="font-size:0.86rem;color:var(--text-soft);margin:0 0 10px">Шаг 2 из 3 — Какой формат удобнее?</p>
+      body.innerHTML = `<p style="font-size:0.86rem;color:var(--text-soft);margin:0 0 10px">Шаг 2 из 3 — Какой формат удобнее?</p>
         <div style="display:grid;gap:7px">
           <button class="btn" data-f="Фильм">🎬 Фильм на один вечер</button>
           <button class="btn" data-f="Сериал">📺 Сериал</button>
           <button class="btn" data-f="Аниме">🌸 Аниме</button>
           <button class="btn" data-f="any">✨ Не важно</button>
-        </div>
-      </div>`;
+        </div>`;
       body.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => { quiz.format = b.dataset.f; quiz.step = 3; renderQuiz(); }));
     } else if (quiz.step === 3) {
-      body.innerHTML = `${progressHtml}<div class="cv-quiz-step">
-        <p style="font-size:0.86rem;color:var(--text-soft);margin:0 0 10px">Шаг 3 из 3 — Насколько запутанный сюжет нужен?</p>
+      body.innerHTML = `<p style="font-size:0.86rem;color:var(--text-soft);margin:0 0 10px">Шаг 3 из 3 — Насколько запутанный сюжет нужен?</p>
         <div style="display:grid;gap:7px">
           <button class="btn" data-mi="easy">😌 Лёгкий (1–2)</button>
           <button class="btn" data-mi="mid">🤔 Средний (3)</button>
           <button class="btn" data-mi="hard">🤯 Взрыв мозга (4–5)</button>
-        </div>
-      </div>`;
+        </div>`;
       body.querySelectorAll('[data-mi]').forEach(b => b.addEventListener('click', () => { quiz.mind = b.dataset.mi; quiz.step = 4; renderQuiz(); }));
     } else {
-      const showResults = () => {
-        let pool = CATALOG.filter(i => {
-          if (quiz.format !== 'any' && i.format !== quiz.format) return false;
-          if (quiz.mind === 'easy' && i.mind > 2) return false;
-          if (quiz.mind === 'mid' && i.mind !== 3) return false;
-          if (quiz.mind === 'hard' && i.mind < 4) return false;
-          return true;
-        });
-        if (!pool.length) pool = CATALOG.filter(i => i.category === quiz.mood || quiz.mood === '');
-        const top = pool.sort((a,b) => (b.category === quiz.mood ? 2 : 0) - (a.category === quiz.mood ? 2 : 0) || b.kp - a.kp).slice(0, 2);
-        body.innerHTML = `${progressHtml}<div class="cv-quiz-step">
-          <p style="font-size:0.85rem;color:var(--emerald);font-weight:700;margin:0 0 10px">Подобрано для вас:</p>
-          <div style="display:flex;flex-direction:column;gap:8px">${top.map((it, idx) =>
-            `<button class="btn cv-quiz-res" style="justify-content:space-between;padding:10px;animation-delay:${idx * 0.09}s" data-qopen="${it.id}"><span>${esc(it.title)} (${it.year})</span><span class="r-pill ${rClass(it.kp)}">КП ${it.kp.toFixed(1)}</span></button>`
-          ).join('')}</div>
-          <button class="btn" style="margin-top:12px" id="quiz-restart">↺ Пройти ещё раз</button>
-        </div>`;
-        body.querySelectorAll('[data-qopen]').forEach(b => b.addEventListener('click', () => {
-          const pickedId = Number(b.dataset.qopen);
-          b.classList.add('is-final-pick');
-          body.querySelectorAll('[data-qopen]').forEach(other => {
-            if (other !== b) other.style.opacity = '0.4';
-            other.disabled = true;
-          });
-          setTimeout(() => {
-            document.getElementById('quiz-ov').classList.remove('open');
-            openDrawer(pickedId);
-          }, 300);
-        }));
-        document.getElementById('quiz-restart').addEventListener('click', () => { quiz.step = 1; renderQuiz(); });
-      };
-
-      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduceMotion) { showResults(); return; }
-      body.innerHTML = `${progressHtml}<div class="cv-quiz-scan"><div class="cv-scan-ring"></div><div class="cv-scan-text">Сканируем вселенную…</div></div>`;
-      quizTimer = setTimeout(() => { quizTimer = null; if (document.getElementById('quiz-ov').classList.contains('open')) showResults(); }, 500);
+      let pool = CATALOG.filter(i => {
+        if (quiz.format !== 'any' && i.format !== quiz.format) return false;
+        if (quiz.mind === 'easy' && i.mind > 2) return false;
+        if (quiz.mind === 'mid' && i.mind !== 3) return false;
+        if (quiz.mind === 'hard' && i.mind < 4) return false;
+        return true;
+      });
+      if (!pool.length) pool = CATALOG.filter(i => i.category === quiz.mood || quiz.mood === '');
+      const top = pool.sort((a,b) => (b.category === quiz.mood ? 2 : 0) - (a.category === quiz.mood ? 2 : 0) || b.kp - a.kp).slice(0, 2);
+      body.innerHTML = `<p style="font-size:0.85rem;color:var(--emerald);font-weight:700;margin:0 0 10px">Подобрано для вас:</p>
+        <div style="display:flex;flex-direction:column;gap:8px">${top.map(it => `<button class="btn" style="justify-content:space-between;padding:10px" data-qopen="${it.id}"><span>${esc(it.title)} (${it.year})</span><span class="r-pill ${rClass(it.kp)}">КП ${it.kp.toFixed(1)}</span></button>`).join('')}</div>
+        <button class="btn" style="margin-top:12px" id="quiz-restart">↺ Пройти заново</button>`;
+      body.querySelectorAll('[data-qopen]').forEach(b => b.addEventListener('click', () => {
+        document.getElementById('quiz-ov').classList.remove('open'); openDrawer(Number(b.dataset.qopen));
+      }));
+      document.getElementById('quiz-restart').addEventListener('click', () => { quiz.step = 1; renderQuiz(); });
     }
   }
 
@@ -1809,12 +1745,14 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'chronoverse.csv'; a.click();
     URL.revokeObjectURL(a.href); toast('CSV-файл скачан!');
   }
+
   function exportJSON() {
     const data = { app:'chronoverse', version:'public', favorites:[...state.saved], watched:[...state.watched], ratings:state.ratings, notes:state.notes, tmdbPosters:tmdb.cache };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type:'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'chronoverse_backup.json'; a.click();
     URL.revokeObjectURL(a.href); toast('Бэкап JSON сохранён (без ключа TMDB)');
   }
+
   async function importJSON(file) {
     if (!file) return;
     const r = new FileReader();
@@ -1835,16 +1773,28 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
     };
     r.readAsText(file);
   }
+
   function copyStaticPostersSnippet() {
     const keys = Object.keys(tmdb.cache);
-    if (!keys.length) { toast('Кэш постеров пока пуст.'); return; }
-    copyText(`const STATIC_POSTERS = ${JSON.stringify(tmdb.cache, null, 2)};`, `Скопирован код STATIC_POSTERS (${keys.length} записей)!`);
+    if (!keys.length) {
+      toast('Кэш постеров пока пуст — сначала загрузите или импортируйте постеры.');
+      return;
+    }
+    const snippet = `const STATIC_POSTERS = ${JSON.stringify(tmdb.cache, null, 2)};`;
+    copyText(snippet, `Скопирован код STATIC_POSTERS (${keys.length} записей)!`);
   }
+
   function exportPostersCache() {
-    const blob = new Blob([JSON.stringify({ app:'chronoverse_posters', posters:tmdb.cache }, null, 2)], { type:'application/json' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'chronoverse_posters_cache.json'; a.click();
-    URL.revokeObjectURL(a.href); toast('Кэш постеров сохранён в JSON!');
+    const data = { app: 'chronoverse_posters', version: 'public', posters: tmdb.cache };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'chronoverse_posters_cache.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast('Кэш постеров сохранён в файл JSON!');
   }
+
   async function importPostersCache(file) {
     if (!file) return;
     const r = new FileReader();
@@ -1852,10 +1802,13 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
       try {
         const d = JSON.parse(String(r.result));
         const incoming = d.posters || d.tmdbPosters || d;
-        if (!incoming || typeof incoming !== 'object') throw new Error('bad');
+        if (!incoming || typeof incoming !== 'object') throw new Error('bad format');
         tmdb.cache = { ...tmdb.cache, ...incoming };
-        mirrorTmdbCacheToLS(); await idbSaveBulkPosters(incoming);
-        updateTmdbUI(); render(); toast('Кэш постеров успешно загружен!');
+        mirrorTmdbCacheToLS();
+        await idbSaveBulkPosters(incoming);
+        updateTmdbUI();
+        render();
+        toast('Кэш постеров успешно загружен!');
       } catch (e) { toast('Ошибка чтения файла кэша постеров'); }
     };
     r.readAsText(file);
@@ -1865,18 +1818,24 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
   function updateTmdbUI() {
     const dot = document.getElementById('tmdb-dot');
     dot.classList.remove('ready','loading');
-    const cached = CATALOG.filter(i => { const c = tmdb.cache[i.id]; return c && (c.poster_path || c.posterUrl || c.customUrl); }).length;
+    const cachedWithPoster = CATALOG.filter(i => {
+      const c = tmdb.cache[i.id];
+      return c && (c.poster_path || c.posterUrl || c.customUrl);
+    }).length;
     if (tmdb.running) dot.classList.add('loading');
-    else if (tmdb.key || cached > 0) dot.classList.add('ready');
-    const pct = Math.round((cached / CATALOG.length) * 100);
-    document.getElementById('tmdb-stats').textContent = `В кэше: ${cached} из ${CATALOG.length}`;
+    else if (tmdb.key || cachedWithPoster > 0) dot.classList.add('ready');
+
+    const pct = Math.round((cachedWithPoster / CATALOG.length) * 100);
+    document.getElementById('tmdb-stats').textContent = `В кэше: ${cachedWithPoster} из ${CATALOG.length} • Сохранено в браузере`;
     document.getElementById('tmdb-pct').textContent = `${pct}%`;
     document.getElementById('tmdb-fill').style.width = `${pct}%`;
   }
+
   function tmdbMsg(txt, cls = '') {
     const el = document.getElementById('tmdb-msg');
     el.textContent = txt; el.className = `tmdb-msg ${cls}`; el.style.display = 'block';
   }
+
   async function tmdbFetch(path, params = {}) {
     const isBearer = tmdb.key.startsWith('eyJ');
     const url = new URL(`https://api.themoviedb.org/3${path}`);
@@ -1887,6 +1846,7 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
     if (!res.ok) { const e = new Error('HTTP ' + res.status); e.status = res.status; throw e; }
     return res.json();
   }
+
   async function runTmdbQueue(items) {
     if (!tmdb.key || tmdb.running) return;
     tmdb.running = true; tmdb.stop = false;
@@ -1902,18 +1862,23 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
           let d = await tmdbFetch(`/search/${type}`, { query: it.orig, language: 'ru-RU' });
           let hit = (d.results || []).find(r => r.poster_path);
           if (!hit) { d = await tmdbFetch(`/search/${type}`, { query: it.title, language: 'ru-RU' }); hit = (d.results || []).find(r => r.poster_path); }
-          const entry = hit ? { poster_path: hit.poster_path, posterUrl: tmdbUrl(hit.poster_path, tmdb.quality), backdrop_path: hit.backdrop_path || '', backdropUrl: hit.backdrop_path ? tmdbUrl(hit.backdrop_path, 'w500') : '' } : { notFound: true };
+          const entry = hit
+            ? { poster_path: hit.poster_path, posterUrl: tmdbUrl(hit.poster_path, tmdb.quality), backdrop_path: hit.backdrop_path || '', backdropUrl: hit.backdrop_path ? tmdbUrl(hit.backdrop_path, 'w500') : '' }
+            : { notFound: true };
           await savePosterEntry(it.id, entry);
-        } catch (e) { if (e.status === 401) { tmdb.stop = true; tmdbMsg('Ошибка ключа TMDB (401).', 'err'); } }
+        } catch (e) {
+          if (e.status === 401) { tmdb.stop = true; tmdbMsg('Ошибка ключа TMDB (401).', 'err'); }
+        }
       }));
       updateTmdbUI();
       if (state.view !== 'graph') render();
       await new Promise(r => setTimeout(r, 120));
     }
     tmdb.running = false; document.getElementById('tmdb-stop').disabled = true;
-    document.getElementById('tmdb-cur').textContent = tmdb.stop ? 'Остановлено.' : 'Готово! Нажмите «Скопировать код для STATIC_POSTERS».';
+    document.getElementById('tmdb-cur').textContent = tmdb.stop ? 'Остановлено.' : 'Готово! Теперь нажмите «Скопировать код для STATIC_POSTERS».';
     updateTmdbUI();
   }
+
   async function openPosterPicker(id) {
     const it = CATALOG.find(x => x.id === id);
     if (!it) return;
@@ -1930,13 +1895,63 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
       const list = (d.results || []).filter(r => r.poster_path).slice(0, 6);
       res.innerHTML = list.length ? `<div class="picker-grid">${list.map(r => `<button class="picker-card" data-pp="${r.poster_path}" data-bp="${r.backdrop_path || ''}"><img src="${tmdbUrl(r.poster_path,'w185')}" alt=""><span>${esc(r.title||r.name||'')}</span></button>`).join('')}</div>` : 'Ничего не найдено.';
       res.querySelectorAll('[data-pp]').forEach(b => b.addEventListener('click', async () => {
-        await savePosterEntry(id, { poster_path: b.dataset.pp, posterUrl: tmdbUrl(b.dataset.pp, tmdb.quality), backdrop_path: b.dataset.bp, backdropUrl: b.dataset.bp ? tmdbUrl(b.dataset.bp, 'w500') : '' });
+        await savePosterEntry(id, {
+          poster_path: b.dataset.pp,
+          posterUrl: tmdbUrl(b.dataset.pp, tmdb.quality),
+          backdrop_path: b.dataset.bp,
+          backdropUrl: b.dataset.bp ? tmdbUrl(b.dataset.bp, 'w500') : ''
+        });
         updateTmdbUI(); render();
         if (state.drawerId === id) openDrawer(id);
         document.getElementById('picker-ov').classList.remove('open');
         toast('Постер обновлён и сохранён!');
       }));
     } catch (e) { res.textContent = 'Не удалось подключиться к TMDB.'; }
+  }
+
+  // Interactive Spotlight Tour
+  const TOUR_STEPS = [
+    { sel: '#tabs-wrap', title: 'Вкладки и прогресс', desc: 'Все 97 фильмов, сериалов и аниме разделены по темам. Ниже отображается ваш прогресс просмотров.' },
+    { sel: '#btn-posters', title: 'Постеры фильмов и STATIC_POSTERS', desc: 'Постеры сохраняются в IndexedDB. Владелец сайта может нажать «Скопировать код для STATIC_POSTERS» и встроить их в index.html для всех посетителей.' },
+    { sel: '#filters-bar', title: 'Поиск, фильтры и 3 режима вида', desc: 'Ищите по названию или фамилии (/), фильтруйте по формату, годам и сложности, включайте «🎵 Под саундтрек» и переключайтесь на «🕸️ Карту связей».' },
+    { sel: '#first-item-target', title: 'Кликабельные теги и подробности', desc: 'Нажимайте на любого актёра, режиссёра или механику — каталог отфильтруется. Клик по самой строке откроет трейлер, саундтреки и заметки.' },
+    { sel: '#active-filters-bar', title: 'Активные фильтры и сброс', desc: 'Здесь показаны все включённые фильтры, количество найденных работ и кнопка «✕ Сбросить все фильтры».' },
+    { sel: '#btn-backup', title: 'Списки и резервная копия', desc: 'Экспорт в CSV, сохранение и восстановление всех отметок и заметок в JSON, а также быстрая отправка ссылки.' }
+  ];
+  let tourIdx = 0;
+  function startTour() { tourIdx = 0; document.getElementById('tour-ov').classList.add('open'); showTourStep(); }
+  function endTour() {
+    document.getElementById('tour-ov').classList.remove('open');
+    if (document.getElementById('tour-dont-show').checked) {
+      try { localStorage.setItem(K_GUIDE, '1'); } catch (e) {}
+    }
+  }
+  function showTourStep() {
+    const st = TOUR_STEPS[tourIdx];
+    const target = document.querySelector(st.sel) || document.querySelector('.site-header');
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => {
+      const r = target.getBoundingClientRect();
+      const sp = document.getElementById('tour-spot');
+      sp.style.left = `${Math.max(4, r.left - 4)}px`;
+      sp.style.top = `${Math.max(4, r.top - 4)}px`;
+      sp.style.width = `${Math.min(window.innerWidth - 8, r.width + 8)}px`;
+      sp.style.height = `${Math.min(window.innerHeight - 8, r.height + 8)}px`;
+
+      const tip = document.getElementById('tour-tip');
+      const arrow = document.getElementById('tour-arrow');
+      const putBelow = r.bottom + 185 < window.innerHeight || r.top < 180;
+      tip.style.left = `${Math.max(12, Math.min(window.innerWidth - 356, r.left))}px`;
+      tip.style.top = putBelow ? `${Math.min(window.innerHeight - 190, r.bottom + 14)}px` : `${Math.max(12, r.top - 185)}px`;
+      arrow.className = `tour-arrow ${putBelow ? 'top' : 'bottom'}`;
+
+      document.getElementById('tour-step-lbl').textContent = `Шаг ${tourIdx + 1} из ${TOUR_STEPS.length}`;
+      document.getElementById('tour-title').textContent = st.title;
+      document.getElementById('tour-desc').textContent = st.desc;
+      document.getElementById('tour-bar').style.width = `${Math.round(((tourIdx + 1) / TOUR_STEPS.length) * 100)}%`;
+      document.getElementById('tour-prev').disabled = tourIdx === 0;
+      document.getElementById('tour-next').textContent = tourIdx === TOUR_STEPS.length - 1 ? 'Готово ✓' : 'Далее →';
+    }, 180);
   }
 
   // Bindings
@@ -1951,21 +1966,21 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
   document.getElementById('sort-select').addEventListener('change', e => { state.sort = e.target.value; render(); });
   document.getElementById('btn-ost').addEventListener('click', () => { state.ostOnly = !state.ostOnly; render(); });
   document.getElementById('btn-hide-wt').addEventListener('click', () => { state.hideWatched = !state.hideWatched; render(); });
-  document.getElementById('btn-open-graph').addEventListener('click', () => {
-    state.view = 'graph';
+  document.querySelectorAll('.view-btn').forEach(b => b.addEventListener('click', () => {
+    state.view = b.dataset.view;
     state.selectedGraphId = null;
     render();
-    document.getElementById('content-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-  document.querySelectorAll('.view-btn').forEach(b => b.addEventListener('click', () => { state.view = b.dataset.view; state.selectedGraphId = null; render(); }));
+  }));
 
   document.getElementById('btn-random').addEventListener('click', openRandom);
   document.getElementById('btn-quiz').addEventListener('click', openQuiz);
+  document.getElementById('btn-guide').addEventListener('click', startTour);
   document.getElementById('drawer-close').addEventListener('click', closeDrawer);
   document.getElementById('drawer-ov').addEventListener('click', e => { if (e.target.id === 'drawer-ov') closeDrawer(); });
   document.getElementById('random-close').addEventListener('click', () => document.getElementById('random-ov').classList.remove('open'));
   document.getElementById('quiz-close').addEventListener('click', () => document.getElementById('quiz-ov').classList.remove('open'));
 
+  // Backup dropdown
   const dd = document.getElementById('backup-dropdown');
   document.getElementById('btn-backup').addEventListener('click', e => { e.stopPropagation(); dd.classList.toggle('open'); });
   document.addEventListener('click', () => dd.classList.remove('open'));
@@ -1979,6 +1994,7 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
   document.getElementById('m-json-in').addEventListener('click', () => document.getElementById('json-file-input').click());
   document.getElementById('json-file-input').addEventListener('change', e => { importJSON(e.target.files[0]); e.target.value = ''; });
 
+  // TMDB modal
   document.getElementById('btn-posters').addEventListener('click', () => {
     document.getElementById('tmdb-key-inp').value = tmdb.key;
     document.getElementById('tmdb-quality').value = tmdb.quality;
@@ -1986,8 +2002,15 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
     document.getElementById('tmdb-ov').classList.add('open');
   });
   document.getElementById('tmdb-close').addEventListener('click', () => document.getElementById('tmdb-ov').classList.remove('open'));
-  document.getElementById('tmdb-eye').addEventListener('click', () => { const inp = document.getElementById('tmdb-key-inp'); inp.type = inp.type === 'password' ? 'text' : 'password'; });
-  document.getElementById('tmdb-quality').addEventListener('change', e => { tmdb.quality = e.target.value; try { localStorage.setItem(K_TMDB_Q, tmdb.quality); } catch (err) {} render(); });
+  document.getElementById('tmdb-eye').addEventListener('click', () => {
+    const inp = document.getElementById('tmdb-key-inp');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+  });
+  document.getElementById('tmdb-quality').addEventListener('change', e => {
+    tmdb.quality = e.target.value;
+    try { localStorage.setItem(K_TMDB_Q, tmdb.quality); } catch (err) {}
+    render();
+  });
   document.getElementById('tmdb-go').addEventListener('click', async () => {
     const raw = document.getElementById('tmdb-key-inp').value.trim();
     if (!raw) { tmdbMsg('Введите ключ API v3 или токен v4.', 'err'); return; }
@@ -1998,7 +2021,9 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
       tmdbMsg('Ключ подтверждён! Запускаем загрузку постеров…', 'ok');
       const pending = CATALOG.filter(i => !getCachedPosterUrl(i));
       if (pending.length) runTmdbQueue(pending); else tmdbMsg('Все постеры уже в кэше.', 'ok');
-    } catch (e) { tmdbMsg(e.status === 401 ? 'Неверный ключ TMDB (HTTP 401).' : 'Ошибка сети или CORS. В некоторых сетях нужен VPN.', 'err'); }
+    } catch (e) {
+      tmdbMsg(e.status === 401 ? 'Неверный ключ TMDB (HTTP 401).' : 'Ошибка сети или CORS. В некоторых сетях нужен VPN.', 'err');
+    }
   });
   document.getElementById('tmdb-stop').addEventListener('click', () => { tmdb.stop = true; });
   document.getElementById('tmdb-copy-static').addEventListener('click', copyStaticPostersSnippet);
@@ -2007,7 +2032,11 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
   document.getElementById('posters-file-input').addEventListener('change', e => { importPostersCache(e.target.files[0]); e.target.value = ''; });
   document.getElementById('tmdb-clear').addEventListener('click', async () => {
     tmdb.cache = (typeof STATIC_POSTERS === 'object' && STATIC_POSTERS) ? { ...STATIC_POSTERS } : {};
-    mirrorTmdbCacheToLS(); await idbClearPosters(); updateTmdbUI(); render(); toast('Локальный кэш очищен');
+    mirrorTmdbCacheToLS();
+    await idbClearPosters();
+    updateTmdbUI();
+    render();
+    toast('Локальный кэш очищен (STATIC_POSTERS сохранён)');
   });
   document.getElementById('tmdb-del-key').addEventListener('click', () => {
     tmdb.key = ''; tmdb.stop = true; document.getElementById('tmdb-key-inp').value = '';
@@ -2015,19 +2044,29 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
     updateTmdbUI(); tmdbMsg('Ключ удалён.');
   });
 
+  // Poster picker modal
   document.getElementById('picker-close').addEventListener('click', () => document.getElementById('picker-ov').classList.remove('open'));
   document.getElementById('picker-save').addEventListener('click', async () => {
     const url = document.getElementById('picker-url').value.trim();
     if (!tmdb.pickId) return;
     const prev = tmdb.cache[tmdb.pickId] || {};
     if (url) await savePosterEntry(tmdb.pickId, { ...prev, customUrl: url });
-    else { delete prev.customUrl; await savePosterEntry(tmdb.pickId, prev); }
+    else {
+      delete prev.customUrl;
+      await savePosterEntry(tmdb.pickId, prev);
+    }
     updateTmdbUI(); render();
     if (state.drawerId === tmdb.pickId) openDrawer(tmdb.pickId);
     document.getElementById('picker-ov').classList.remove('open');
     toast('Ссылка на постер сохранена!');
   });
 
+  // Tour controls
+  document.getElementById('tour-skip').addEventListener('click', endTour);
+  document.getElementById('tour-prev').addEventListener('click', () => { if (tourIdx > 0) { tourIdx--; showTourStep(); } });
+  document.getElementById('tour-next').addEventListener('click', () => { if (tourIdx < TOUR_STEPS.length - 1) { tourIdx++; showTourStep(); } else endTour(); });
+
+  // Scroll to top & Hotkeys
   const topBtn = document.getElementById('to-top');
   window.addEventListener('scroll', () => topBtn.classList.toggle('show', window.scrollY > 360));
   topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
@@ -2037,7 +2076,7 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
     if (e.key === 'Escape') {
       closeDrawer();
       ['random-ov','quiz-ov','tmdb-ov','picker-ov'].forEach(id => document.getElementById(id).classList.remove('open'));
-      dd.classList.remove('open');
+      endTour(); dd.classList.remove('open');
       return;
     }
     if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
@@ -2045,15 +2084,21 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
     if (e.key.toLowerCase() === 'r') { openRandom(); }
   });
 
-  // Async Init: STATIC_POSTERS -> localStorage -> IndexedDB before first render
+  // Async Init: STATIC_POSTERS -> localStorage -> IndexedDB (наложение по приоритету)
   (async function initApp() {
     const baseStatic = (typeof STATIC_POSTERS === 'object' && STATIC_POSTERS) ? { ...STATIC_POSTERS } : {};
     const idbMap = await idbLoadAllPosters();
     tmdb.cache = { ...baseStatic, ...tmdb.cache, ...idbMap };
-    if (Object.keys(idbMap).length) mirrorTmdbCacheToLS();
-    else if (Object.keys(tmdb.cache).length) await idbSaveBulkPosters(tmdb.cache);
+    if (Object.keys(idbMap).length) {
+      mirrorTmdbCacheToLS();
+    } else if (Object.keys(tmdb.cache).length) {
+      await idbSaveBulkPosters(tmdb.cache);
+    }
     updateTmdbUI();
     render();
+    try {
+      if (!localStorage.getItem(K_GUIDE)) setTimeout(startTour, 500);
+    } catch (e) {}
   })();
 })();
 </script>
