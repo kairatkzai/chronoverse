@@ -923,6 +923,22 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
     sim:     { label: 'Симуляции и реальность', icon: '💻', color: '#34d399', grad: 'linear-gradient(135deg,#065f46,#0f766e)' },
     quantum: { label: 'Параллельные миры и квант', icon: '⚛️', color: '#a78bfa', grad: 'linear-gradient(135deg,#4338ca,#6d28d9)' },
     alt:     { label: 'Альт. реальность / Тела', icon: '🪞', color: '#fbbf24', grad: 'linear-gradient(135deg,#9a3412,#701a75)' },
+    const CAT_META = {
+  all:         { label: 'Все', icon: '🌌', color: '#22d3ee', grad: 'linear-gradient(135deg,#0f172a,#1e3a8a)' },
+  romance:     { label: 'Романтика и время', icon: '💞', color: '#f472b6', grad: 'linear-gradient(135deg,#831843,#4c1d95)' },
+  time:        { label: 'Время: фантастика и триллеры', icon: '⏳', color: '#22d3ee', grad: 'linear-gradient(135deg,#0e7490,#1e3a8a)' },
+  sim:         { label: 'Симуляции и реальность', icon: '💻', color: '#34d399', grad: 'linear-gradient(135deg,#065f46,#0f766e)' },
+  quantum:     { label: 'Параллельные миры и квант', icon: '⚛️', color: '#a78bfa', grad: 'linear-gradient(135deg,#4338ca,#6d28d9)' },
+  alt:         { label: 'Альт. реальность / Тела', icon: '🪞', color: '#fbbf24', grad: 'linear-gradient(135deg,#9a3412,#701a75)' },
+  ai:          { label: 'Искусственный интеллект', icon: '🤖', color: '#38bdf8', grad: 'linear-gradient(135deg,#0369a1,#1e3a8a)' },
+  mind:        { label: 'Перенос сознания', icon: '🧠', color: '#c084fc', grad: 'linear-gradient(135deg,#6b21a8,#312e81)' },
+  immortality: { label: 'Бессмертие', icon: '♾️', color: '#2dd4bf', grad: 'linear-gradient(135deg,#115e59,#1e293b)' },
+  aliens:      { label: 'Внеземные цивилизации', icon: '🛸', color: '#4ade80', grad: 'linear-gradient(135deg,#166534,#0f172a)' },
+  series:      { label: 'Сериалы', icon: '📺', color: '#60a5fa', grad: 'linear-gradient(135deg,#1d4ed8,#0f172a)' },
+  anime:       { label: 'Аниме', icon: '🌸', color: '#fb7185', grad: 'linear-gradient(135deg,#be123c,#3730a3)' },
+  saved:       { label: 'Хочу посмотреть', icon: '★', color: '#fbbf24', grad: 'linear-gradient(135deg,#b45309,#7c2d12)' }
+};
+
     series:  { label: 'Сериалы', icon: '📺', color: '#60a5fa', grad: 'linear-gradient(135deg,#1d4ed8,#0f172a)' },
     anime:   { label: 'Аниме', icon: '🌸', color: '#fb7185', grad: 'linear-gradient(135deg,#be123c,#3730a3)' },
     saved:   { label: 'Хочу посмотреть', icon: '★', color: '#fbbf24', grad: 'linear-gradient(135deg,#b45309,#7c2d12)' }
@@ -1040,7 +1056,74 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
     ['anime','Призрак в доспехах','Koukaku Kidoutai',1995,'Аниме',8.0,7.9,4,'Мамору Осии',['Ацуко Танака','Акио Оцука'],['Киберпанк','ИИ'],1,'Киборг-майор охотится за таинственным хакером Кукловодом и задумывается о природе собственной души в сети.'],
     ['anime','Эксперименты Лэйн','Serial Experiments Lain','1998 (1 сез.)','Аниме',7.7,8.1,5,'Рютаро Накамура',['Каори Симидзу','Соитиро Хоси'],['Виртуальная реальность','Психоделия'],1,'После странного письма от умершей одноклассницы замкнутая школьница всё глубже погружается в цифровую Сеть.','Завершён'],
     ['anime','Мастера Меча Онлайн','Sword Art Online','2012–... (4 сез.)','Аниме',7.5,7.5,2,'Томохико Ито',['Ёсицугу Мацуока','Харука Томацу'],['Виртуальная реальность','Экшен'],1,'Десять тысяч игроков оказываются запертыми в VR-игре, где смерть в виртуальном мире означает смерть в настоящем.','Идёт']
-  ];
+  ],
+  // --- НОВАЯ КАТЕГОРИЯ: ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ (ai) ---
+{ title: "Из машины", orig: "Ex Machina", year: 2014, cat: "ai", type: "Фильм", dir: "Алекс Гарленд", tags: ["ИИ", "тест Тьюринга", "манипуляции"] },
+{ title: "Она", orig: "Her", year: 2013, cat: "ai", type: "Фильм", dir: "Спайк Джонз", tags: ["ИИ", "романтика", "одиночество"] },
+{ title: "Искусственный разум", orig: "A.I. Artificial Intelligence", year: 2001, cat: "ai", type: "Фильм", dir: "Стивен Спилберг", tags: ["ИИ", "драма", "будущее"] },
+{ title: "Я, робот", orig: "I, Robot", year: 2004, cat: "ai", type: "Фильм", dir: "Алекс Пройас", tags: ["роботы", "детектив", "ИИ"] },
+{ title: "Двухсотлетний человек", orig: "Bicentennial Man", year: 1999, cat: "ai", type: "Фильм", dir: "Крис Коламбус", tags: ["андроид", "человечность", "время"] },
+{ title: "Робот по имени Чаппи", orig: "Chappie", year: 2015, cat: "ai", type: "Фильм", dir: "Нил Бломкамп", tags: ["ИИ", "киберпанк", "сознание"] },
+{ title: "Апгрейд", orig: "Upgrade", year: 2018, cat: "ai", type: "Фильм", dir: "Ли Уоннелл", tags: ["импланты", "ИИ", "триллер"] },
+{ title: "Дитя робота", orig: "I Am Mother", year: 2019, cat: "ai", type: "Фильм", dir: "Грант Спьютор", tags: ["ИИ", "бункер", "постапокалипсис"] },
+{ title: "Создатель", orig: "The Creator", year: 2023, cat: "ai", type: "Фильм", dir: "Гарет Эдвардс", tags: ["ИИ", "война", "фантастика"] },
+{ title: "М3ГАН", orig: "M3GAN", year: 2022, cat: "ai", type: "Фильм", dir: "Джерард Джонстоун", tags: ["ИИ", "хоррор", "технологии"] },
+{ title: "Архив", orig: "Archive", year: 2020, cat: "ai", type: "Фильм", dir: "Гэвин Ротери", tags: ["ИИ", "память", "твист"] },
+{ title: "Бегущий по лезвию 2049", orig: "Blade Runner 2049", year: 2017, cat: "ai", type: "Фильм", dir: "Дени Вильнёв", tags: ["репликанты", "киберпанк", "неонуар"] },
+{ title: "Космическая одиссея 2001 года", orig: "2001: A Space Odyssey", year: 1968, cat: "ai", type: "Фильм", dir: "Стэнли Кубрик", tags: ["ИИ", "космос", "классика"] },
+{ title: "После Янга", orig: "After Yang", year: 2021, cat: "ai", type: "Фильм", dir: "Когонада", tags: ["андроид", "память", "драма"] },
+{ title: "Компаньон", orig: "Companion", year: 2025, cat: "ai", type: "Фильм", dir: "Дрю Хэнкок", tags: ["ИИ", "триллер", "отношения"] },
+
+// --- НОВАЯ КАТЕГОРИЯ: ПЕРЕНОС СОЗНАНИЯ (mind) ---
+{ title: "Превосходство", orig: "Transcendence", year: 2014, cat: "mind", type: "Фильм", dir: "Уолли Пфистер", tags: ["загрузка разума", "ИИ", "технологии"] },
+{ title: "Вне/себя", orig: "Self/less", year: 2015, cat: "mind", type: "Фильм", dir: "Тарсем Сингх", tags: ["перенос сознания", "тело", "триллер"] },
+{ title: "Аватар", orig: "Avatar", year: 2009, cat: "mind", type: "Фильм", dir: "Джеймс Кэмерон", tags: ["аватар", "перенос сознания", "другая планета"] },
+{ title: "Репродукция", orig: "Replicas", year: 2018, cat: "mind", type: "Фильм", dir: "Джеффри Начманофф", tags: ["клонирование", "сознание", "наука"] },
+{ title: "Призрак в доспехах", orig: "Ghost in the Shell", year: 1995, cat: "mind", type: "Аниме", dir: "Мамору Осии", tags: ["киберпанк", "идентичность", "сознание"] },
+{ title: "Шестой день", orig: "The 6th Day", year: 2000, cat: "mind", type: "Фильм", dir: "Роджер Споттисвуд", tags: ["клоны", "память", "экшен"] },
+{ title: "Суррогаты", orig: "Surrogates", year: 2009, cat: "mind", type: "Фильм", dir: "Джонатан Мостоу", tags: ["роботы-двойники", "детектив", "контроль"] },
+{ title: "Быть Джоном Малковичем", orig: "Being John Malkovich", year: 1999, cat: "mind", type: "Фильм", dir: "Спайк Джонз", tags: ["чужое тело", "сюрреализм", "портал"] },
+{ title: "Поссессор", orig: "Possessor", year: 2020, cat: "mind", type: "Фильм", dir: "Брэндон Кроненберг", tags: ["захват сознания", "триллер", "сай-фай"] },
+{ title: "Прочь", orig: "Get Out", year: 2017, cat: "mind", type: "Фильм", dir: "Джордан Пил", tags: ["пересадка сознания", "триллер", "твист"] },
+{ title: "Бесконечность", orig: "Infinite", year: 2021, cat: "mind", type: "Фильм", dir: "Антуан Фукуа", tags: ["реинкарнация", "память", "экшен"] },
+{ title: "Микки 17", orig: "Mickey 17", year: 2025, cat: "mind", type: "Фильм", dir: "Пон Чжун Хо", tags: ["клонирование", "космос", "сатира"] },
+
+// --- НОВАЯ КАТЕГОРИЯ: БЕССМЕРТИЕ (immortality) ---
+{ title: "Человек с Земли", orig: "The Man from Earth", year: 2007, cat: "immortality", type: "Фильм", dir: "Ричард Шенкман", tags: ["бессмертие", "история", "диалоги"] },
+{ title: "Век Адалин", orig: "The Age of Adaline", year: 2015, cat: "immortality", type: "Фильм", dir: "Ли Толанд Кригер", tags: ["вечная молодость", "романтика", "время"] },
+{ title: "Фонтан", orig: "The Fountain", year: 2006, cat: "immortality", type: "Фильм", dir: "Даррен Аронофски", tags: ["бессмертие", "три эпохи", "драма"] },
+{ title: "Бессмертная гвардия", orig: "The Old Guard", year: 2020, cat: "immortality", type: "Фильм", dir: "Джина Принс-Байтвуд", tags: ["бессмертные", "экшен", "история"] },
+{ title: "Дориан Грей", orig: "Dorian Gray", year: 2009, cat: "immortality", type: "Фильм", dir: "Оливер Паркер", tags: ["вечная молодость", "классика", "драма"] },
+{ title: "Человек с Земли: Голоцен", orig: "The Man from Earth: Holocene", year: 2017, cat: "immortality", type: "Фильм", dir: "Ричард Шенкман", tags: ["бессмертие", "сиквел", "тайна"] },
+{ title: "Только любовники выживут", orig: "Only Lovers Left Alive", year: 2013, cat: "immortality", type: "Фильм", dir: "Джим Джармуш", tags: ["вечная жизнь", "атмосфера", "артхаус"] },
+
+// --- НОВАЯ КАТЕГОРИЯ: ВНЕЗЕМНЫЕ ЦИВИЛИЗАЦИИ (aliens) ---
+{ title: "Контакт", orig: "Contact", year: 1997, cat: "aliens", type: "Фильм", dir: "Роберт Земекис", tags: ["сигнал из космоса", "первый контакт", "наука"] },
+{ title: "Близкие контакты третьей степени", orig: "Close Encounters of the Third Kind", year: 1977, cat: "aliens", type: "Фильм", dir: "Стивен Спилберг", tags: ["НЛО", "первый контакт", "классика"] },
+{ title: "Район № 9", orig: "District 9", year: 2009, cat: "aliens", type: "Фильм", dir: "Нил Бломкамп", tags: ["пришельцы", "социум", "фантастика"] },
+{ title: "Прометей", orig: "Prometheus", year: 2012, cat: "aliens", type: "Фильм", dir: "Ридли Скотт", tags: ["создатели", "космос", "тайна"] },
+{ title: "День, когда Земля остановилась", orig: "The Day the Earth Stood Still", year: 2008, cat: "aliens", type: "Фильм", dir: "Скотт Дерриксон", tags: ["вторжение", "ультиматум", "сай-фай"] },
+{ title: "Инопланетянин", orig: "E.T. the Extra-Terrestrial", year: 1982, cat: "aliens", type: "Фильм", dir: "Стивен Спилберг", tags: ["дружба", "классика", "семья"] },
+{ title: "Война миров", orig: "War of the Worlds", year: 2005, cat: "aliens", type: "Фильм", dir: "Стивен Спилберг", tags: ["вторжение", "выживание", "триллер"] },
+{ title: "Знаки", orig: "Signs", year: 2002, cat: "aliens", type: "Фильм", dir: "М. Найт Шьямалан", tags: ["пришельцы", "саспенс", "семья"] },
+{ title: "Звёздные врата", orig: "Stargate", year: 1994, cat: "aliens", type: "Фильм", dir: "Роланд Эммерих", tags: ["портал", "древние цивилизации", "приключения"] },
+{ title: "Враг мой", orig: "Enemy Mine", year: 1985, cat: "aliens", type: "Фильм", dir: "Вольфганг Петерсен", tags: ["выживание", "космос", "дружба"] },
+{ title: "Пятый элемент", orig: "The Fifth Element", year: 1997, cat: "aliens", type: "Фильм", dir: "Люк Бессон", tags: ["космоопера", "будущее", "экшен"] },
+{ title: "Сфера", orig: "Sphere", year: 1998, cat: "aliens", type: "Фильм", dir: "Барри Левинсон", tags: ["артефакт", "океан", "психология"] },
+{ title: "Валериан и город тысячи планет", orig: "Valerian and the City of a Thousand Planets", year: 2017, cat: "aliens", type: "Фильм", dir: "Люк Бессон", tags: ["космоопера", "миры", "приключения"] },
+
+// --- В СУЩЕСТВУЮЩУЮ КАТЕГОРИЮ: АЛЬТЕРНАТИВНАЯ РЕАЛЬНОСТЬ (alt) ---
+{ title: "Хранители", orig: "Watchmen", year: 2009, cat: "alt", type: "Фильм", dir: "Зак Снайдер", tags: ["альтернативная история", "холодная война", "детектив"] },
+{ title: "Однажды в… Голливуде", orig: "Once Upon a Time in... Hollywood", year: 2019, cat: "alt", type: "Фильм", dir: "Квентин Тарантино", tags: ["альтернативная история", "1969", "ретро"] },
+{ title: "КША: Конфедеративные Штаты Америки", orig: "C.S.A.: The Confederate States of America", year: 2004, cat: "alt", type: "Фильм", dir: "Кевин Уиллмотт", tags: ["мокьюментари", "альтернативная история"] },
+{ title: "Железное небо", orig: "Iron Sky", year: 2012, cat: "alt", type: "Фильм", dir: "Тимо Вуоренсола", tags: ["сатира", "альтернативная история", "космос"] },
+{ title: "Небесный капитан и мир будущего", orig: "Sky Captain and the World of Tomorrow", year: 2004, cat: "alt", type: "Фильм", dir: "Керри Конран", tags: ["ретрофутуризм", "дизельпанк", "приключения"] },
+{ title: "2009: Стёртая память", orig: "2009 Lost Memories", year: 2002, cat: "alt", type: "Фильм", dir: "Ли Щи-мён", tags: ["альтернативная история", "временные петли", "экшен"] },
+{ title: "Президент Линкольн: Охотник на вампиров", orig: "Abraham Lincoln: Vampire Hunter", year: 2012, cat: "alt", type: "Фильм", dir: "Тимур Бекмамбетов", tags: ["альтернативная история", "экшен", "готика"] },
+{ title: "Первый отряд", orig: "First Squad: The Moment of Truth", year: 2009, cat: "alt", type: "Аниме", dir: "Ёсихару Асино", tags: ["альтернативная история", "мистика", "аниме"] },
+{ title: "Апрель и поддельный мир", orig: "Avril et le monde truqué", year: 2015, cat: "alt", type: "Аниме", dir: "Кристиан Демар", tags: ["стимпанк", "альтернативная история", "анимация"] },
+{ title: "Люди Икс: Первый класс", orig: "X-Men: First Class", year: 2011, cat: "alt", type: "Фильм", dir: "Мэттью Вон", tags: ["Карибский кризис", "1962", "мутанты"] }
+
 
   const CATALOG = RAW.map((r, i) => ({
     id: i + 1,
