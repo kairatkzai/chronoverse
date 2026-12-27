@@ -44,7 +44,7 @@
     padding: 18px 18px 72px;
   }
 
- /* Hero Header */
+/* Hero Header — сбалансированное распределение на десктопе */
 header {
   position: relative;
   min-height: 360px;
@@ -56,12 +56,13 @@ header {
   background-position: right center;
   background-repeat: no-repeat;
   display: flex;
-  align-items: center;
-  padding: 2.5rem 2rem;
+  flex-direction: column;
+  justify-content: space-between; /* распределяет лого/текст выше, а 3 кнопки — внизу */
+  align-items: flex-start;
+  padding: 44px 32px 28px 32px;
   overflow: hidden;
 }
 
-/* Полностью скрываем старую SVG-чёрную дыру */
 .header-bg-art {
   display: none !important;
 }
@@ -71,39 +72,26 @@ header {
   z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
   min-width: 260px;
   max-width: 620px;
 }
 
-/* Три кнопки в левом нижнем углу */
-.header-actions {
-  position: absolute;
-  bottom: 20px;
-  left: 32px; /* совпадает с левым отступом header (padding: 2.5rem 2rem = 32px) */
-  z-index: 10;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  justify-content: flex-start;
-}
-
-
+/* Логотип и заголовок (+10% к размеру) */
 .brand {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
 }
 .brand-logo-svg {
-  width: 76px;
-  height: 42px;
+  width: 84px;  /* было 76px (+10%) */
+  height: 46px; /* было 42px (+10%) */
   flex-shrink: 0;
   filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.35));
 }
 .brand h1 {
   margin: 0;
-  font-size: clamp(1.85rem, 3.1vw, 2.45rem);
+  font-size: clamp(2.05rem, 3.4vw, 2.7rem); /* +10% к прошлому размеру */
   font-weight: 800;
   letter-spacing: -0.025em;
   color: #ffffff;
@@ -113,40 +101,75 @@ header {
   color: #22d3ee;
   text-shadow: 0 0 22px rgba(34, 211, 238, 0.32);
 }
+
 .header-subtitle {
   margin: 0;
-  font-size: 0.96rem;
-  line-height: 1.45;
+  font-size: 1rem;
+  line-height: 1.48;
   color: #cbd5e1;
-  max-width: 460px;
+  max-width: 480px;
 }
+
+/* Обе главные кнопки: увеличенные и в едином стиле */
 .header-primary-btns {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 4px;
+  gap: 12px;
+  margin-top: 8px;
 }
 
+.header-primary-btns button,
+.header-primary-btns .btn-primary,
+.header-primary-btns .btn-random {
+  padding: 12px 22px !important;
+  font-size: 0.98rem !important;
+  font-weight: 600 !important;
+  border-radius: 11px !important;
+  background: linear-gradient(90deg, #38bdf8 0%, #6366f1 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.32) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  cursor: pointer;
+}
+
+.header-primary-btns button:hover,
+.header-primary-btns .btn-primary:hover,
+.header-primary-btns .btn-random:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.4) !important;
+}
+
+/* Три нижние кнопки (Карта связей, Постеры, Списки и бэкап) */
+.header-actions {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: 28px;
+}
+
+/* Адаптация для мобильных */
 @media (max-width: 900px) {
   header {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-    padding: 24px 18px 24px 18px;
+    padding: 28px 18px 24px 18px;
     min-height: auto;
+    gap: 18px;
   }
-
+  .brand-logo-svg {
+    width: 68px;
+    height: 38px;
+  }
   .header-actions {
-    position: static !important; /* убираем наложение */
     width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: flex-start;
     margin-top: 4px;
   }
 }
+
 
 
 
