@@ -695,6 +695,8 @@ header {
 
 #manual-copy-dialog::backdrop{background:rgba(2,6,23,.78);backdrop-filter:blur(4px)}
 </style>
+<link rel="stylesheet" href="tour.css">
+<script defer src="tour.js"></script>
 </head>
 <body>
 <div class="app-shell">
@@ -764,6 +766,7 @@ header {
         <span class="status-dot" id="tmdb-dot"></span>
         <span>🖼️ Постеры</span>
       </button>
+      <button type="button" class="btn cv-tour-launch" id="btn-tour" title="Интерактивный гид" aria-haspopup="dialog" aria-controls="tour-ov" aria-expanded="false">❓ Как пользоваться</button>
       <a class="btn" id="btn-guide" href="guide.html" target="_blank" rel="noopener">📖 Руководство</a>
       <div class="dropdown" id="backup-dropdown">
         <button type="button" id="btn-backup" class="btn">⚙️ Списки и бэкап ▾</button>

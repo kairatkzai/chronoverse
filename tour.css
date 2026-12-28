@@ -1,0 +1,21 @@
+/* ChronoVerse spotlight guide, restored from original design. */
+.cv-tour-launch{background:rgba(52,211,153,.14)!important;border-color:rgba(52,211,153,.42)!important;color:#a7f3d0!important}
+.cv-tour-launch:hover{border-color:#6ee7b7!important}
+.cv-tour-overlay{position:fixed;inset:0;z-index:300;display:none;overscroll-behavior:contain}
+.cv-tour-overlay.open{display:block}
+.cv-tour-spotlight{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(2,6,23,.79),0 0 0 3px #22d3ee,0 0 24px rgba(34,211,238,.55);pointer-events:none;transition:left .18s ease,top .18s ease,width .18s ease,height .18s ease}
+.cv-tour-tooltip{position:fixed;width:min(360px,calc(100vw - 24px));background:#0f172a;border:1px solid #22d3ee;border-radius:15px;padding:15px;box-shadow:var(--shadow,0 20px 60px #000a);z-index:302;color:#f1f5f9;max-height:calc(100dvh - 24px);overflow-wrap:anywhere}
+.cv-tour-arrow{position:absolute;width:13px;height:13px;background:#0f172a;border-left:1px solid #22d3ee;border-top:1px solid #22d3ee;transform:rotate(45deg);pointer-events:none}
+.cv-tour-arrow.top{top:-7px}.cv-tour-arrow.bottom{bottom:-7px;transform:rotate(225deg)}
+.cv-tour-head{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#67e8f9;font-size:.76rem;font-weight:700;margin-bottom:6px}
+.cv-tour-skip{border:0;background:transparent;color:#b6c5da!important;cursor:pointer;font-size:.79rem;padding:4px;text-align:right}
+.cv-tour-title{font-size:1.06rem;font-weight:760;line-height:1.25;color:#fff;margin:0 0 6px}
+.cv-tour-desc{font-size:.86rem;color:#cbd5e1;line-height:1.48;max-height:calc(100dvh - 170px);overflow:auto;overscroll-behavior:contain}
+.cv-tour-bar{height:5px;background:#243750;border-radius:9px;overflow:hidden;margin:12px 0}
+.cv-tour-fill{height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#818cf8);border-radius:9px;transition:width .18s ease}
+.cv-tour-actions{display:flex;justify-content:space-between;gap:10px}
+.cv-tour-actions .btn{padding:8px 13px;min-height:38px;font-weight:650}
+.cv-tour-actions .btn:disabled{opacity:.45;cursor:default}
+.cv-tour-tooltip button:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}
+@media(max-width:520px){.cv-tour-tooltip{padding:12px}.cv-tour-desc{font-size:.84rem}.cv-tour-actions .btn{min-height:42px}}
+@media(prefers-reduced-motion:reduce){.cv-tour-spotlight,.cv-tour-fill{transition:none}}
