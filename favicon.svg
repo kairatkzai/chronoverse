@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" width="512" height="512"><rect width="88" height="88" rx="18" fill="#091327"/><g fill="none" transform="translate(0 21)"><defs>
+            <linearGradient id="cvInfGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#22d3ee"/>
+              <stop offset="100%" stop-color="#818cf8"/>
+            </linearGradient>
+          </defs>
+          <path d="M24 38C14.6 38 7 31.3 7 23C7 14.7 14.6 8 24 8C34.2 8 40 16.5 44 23C48 29.5 53.8 38 64 38C73.4 38 81 31.3 81 23C81 14.7 73.4 8 64 8C53.8 8 48 16.5 44 23C40 29.5 34.2 38 24 38Z" stroke="url(#cvInfGrad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <polygon points="60,16 60,30 71,23" fill="#22d3ee"/></g></svg>
