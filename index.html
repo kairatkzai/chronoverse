@@ -2345,6 +2345,7 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
     document.getElementById('tmdb-ov').classList.add('open');
   });
   document.getElementById('tmdb-close').addEventListener('click', () => document.getElementById('tmdb-ov').classList.remove('open'));
+  document.getElementById('tmdb-ov').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('open'); });
   document.getElementById('tmdb-eye').addEventListener('click', () => { const inp = document.getElementById('tmdb-key-inp'); inp.type = inp.type === 'password' ? 'text' : 'password'; });
   document.getElementById('tmdb-quality').addEventListener('change', e => { tmdb.quality = e.target.value; try { localStorage.setItem(K_TMDB_Q, tmdb.quality); } catch (err) {} render(); });
   document.getElementById('tmdb-go').addEventListener('click', async () => {
@@ -2375,6 +2376,7 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
   });
 
   document.getElementById('picker-close').addEventListener('click', () => document.getElementById('picker-ov').classList.remove('open'));
+  document.getElementById('picker-ov').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('open'); });
   document.getElementById('picker-save').addEventListener('click', async () => {
     const url = document.getElementById('picker-url').value.trim();
     if (!tmdb.pickId) return;
