@@ -21,4 +21,25 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://kairatkzai.github.io/chronoverse/en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kairatkzai.github.io/chronoverse/"/>
   </url>
+  <url>
+    <loc>https://kairatkzai.github.io/chronoverse/guide.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kairatkzai.github.io/chronoverse/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="kk" href="https://kairatkzai.github.io/chronoverse/guide-kk.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kairatkzai.github.io/chronoverse/guide-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kairatkzai.github.io/chronoverse/guide.html"/>
+  </url>
+  <url>
+    <loc>https://kairatkzai.github.io/chronoverse/guide-kk.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kairatkzai.github.io/chronoverse/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="kk" href="https://kairatkzai.github.io/chronoverse/guide-kk.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kairatkzai.github.io/chronoverse/guide-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kairatkzai.github.io/chronoverse/guide.html"/>
+  </url>
+  <url>
+    <loc>https://kairatkzai.github.io/chronoverse/guide-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kairatkzai.github.io/chronoverse/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="kk" href="https://kairatkzai.github.io/chronoverse/guide-kk.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kairatkzai.github.io/chronoverse/guide-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kairatkzai.github.io/chronoverse/guide.html"/>
+  </url>
 </urlset>
