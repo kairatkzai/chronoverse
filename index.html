@@ -704,7 +704,7 @@ header {
 <div class="app-shell">
   <!-- Hero Header -->
   <header class="site-header">
-    <nav class="cv-language-nav" aria-label="Язык сайта"><a data-cv-lang="kk" href="kk.html" lang="kk" title="Қазақша">KZ</a><a data-cv-lang="ru" href="./" lang="ru" title="Русский" aria-current="page">RU</a><a data-cv-lang="en" href="en.html" lang="en" title="English">EN</a></nav>
+    <nav class="cv-language-nav" aria-label="Язык сайта"><a data-cv-lang="kk" href="kk.html?langv=20261228-2" lang="kk" title="Қазақша">KZ</a><a data-cv-lang="ru" href="./?langv=20261228-2" lang="ru" title="Русский" aria-current="page">RU</a><a data-cv-lang="en" href="en.html?langv=20261228-2" lang="en" title="English">EN</a></nav>
     <svg class="header-bg-art" viewBox="0 0 470 290" fill="none" aria-hidden="true">
       <defs>
         <radialGradient id="bhGlow" cx="50%" cy="50%" r="50%">
@@ -1921,7 +1921,7 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
     if(!Object.prototype.hasOwnProperty.call(destinations,lang)) return null;
     const currentRoute = state.drawerId ? 'film='+state.drawerId : PUBLIC_THEMES.has(state.tab) ? 'theme='+state.tab : '';
     const target=new URL(destinations[lang],window.location.href);
-    target.search='';target.hash=currentRoute;
+    target.search='';target.searchParams.set('langv','20261228-2');target.hash=currentRoute;
     return target;
   }
   function updateLanguageLinks(){
