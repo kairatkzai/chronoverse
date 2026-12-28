@@ -692,6 +692,7 @@ header {
   max-width: calc(100vw - 36px) !important;
 }
 
+#manual-copy-dialog::backdrop{background:rgba(2,6,23,.78);backdrop-filter:blur(4px)}
 </style>
 </head>
 <body>
@@ -1862,11 +1863,32 @@ const STATIC_POSTERS = { /* INSERT POSTER JSON CACHE HERE */ };
   }
   function closeDrawer() { document.getElementById('drawer-ov').classList.remove('open'); state.drawerId = null; updateLanguageLinks(); }
 
-  function copyText(txt, okMsg = 'Copied!') {
+  function showManualCopy(txt) {
+    document.getElementById('manual-copy-dialog')?.remove();
+    const dialog = document.createElement('dialog');
+    dialog.id = 'manual-copy-dialog';
+    dialog.className = 'modal-card';
+    dialog.setAttribute('aria-labelledby','manual-copy-title');
+    dialog.style.cssText = 'max-width:calc(100vw - 28px);color:var(--text);margin:auto';
+    dialog.innerHTML = '<h3 id="manual-copy-title" style="margin:0 0 8px">Copy the text manually</h3><p style="color:var(--text-soft);font-size:.85rem;margin:0 0 10px">Select the text and choose Copy (Ctrl+C on a computer).</p><textarea class="note-area" readonly rows="9" aria-label="Copy the text manually"></textarea><button type="button" class="btn btn-primary" style="margin-top:10px">Close</button>';
+    const ta = dialog.querySelector('textarea');
+    ta.value = txt; ta.style.width = '100%'; ta.style.minHeight = '140px';
+    dialog.querySelector('button').addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+    document.body.appendChild(dialog); dialog.showModal(); ta.focus(); ta.select();
+  }
+  async function copyText(txt, okMsg = 'Copied!') {
+    try {
+      if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(txt); toast(okMsg); return true; }
+    } catch (e) {}
     const ta = document.createElement('textarea');
-    ta.value = txt; document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); toast(okMsg); } catch (e) { toast('Could not copy'); }
-    ta.remove();
+    ta.value = txt; ta.setAttribute('readonly',''); ta.style.cssText = 'position:fixed;opacity:0;left:0;top:0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch (e) {}
+    finally { ta.remove(); }
+    if(copied){toast(okMsg);return true;}
+    showManualCopy(txt);return false;
   }
   function shareText(txt) {
     if (navigator.share) navigator.share({ title: 'Chronoverse', text: txt }).catch(() => copyText(txt));
@@ -2379,7 +2401,7 @@ const STATIC_POSTERS = { /* INSERT POSTER JSON CACHE HERE */ };
   topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
   document.addEventListener('keydown', e => {
-    if (storyDialog.open) return; // native dialog owns keyboard focus and Escape
+    if (storyDialog.open || document.getElementById('manual-copy-dialog')?.open) return; // native dialog owns keyboard focus and Escape
     const tag = (e.target.tagName || '').toLowerCase();
     if (e.key === 'Escape') {
       closeDrawer();
