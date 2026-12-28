@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" translate="no" class="notranslate">
 <head>
 <meta name="google-site-verification" content="VpCdJ7G4KgzVuTWcS7otHqT6ZC5vl85BE_1qaJZyLlc" />
 <meta charset="UTF-8">
@@ -83,7 +83,7 @@ header {
   .cv-language-nav a{min-width:36px;text-align:center;color:var(--text-soft);font-size:.78rem;font-weight:700;text-decoration:none;padding:7px 8px;border-radius:6px;line-height:1;transition:background .15s ease,color .15s ease}
   .cv-language-nav a[aria-current="page"]{color:#eaffff;background:#174c5c;box-shadow:inset 0 0 0 1px #33a2bd}
   .cv-language-nav a:hover,.cv-language-nav a:focus-visible{color:white;background:#1b3851;outline:1px solid var(--cyan)}
-  @media(max-width:700px){.cv-language-nav{position:static;align-self:flex-end;margin-bottom:0}.cv-language-nav a{padding:8px 10px}}
+  @media(max-width:900px){.cv-language-nav{position:static;align-self:flex-end;margin-bottom:0;gap:4px;touch-action:manipulation}.cv-language-nav a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:8px 10px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}}
   @media(prefers-reduced-motion:reduce){.cv-language-nav a{transition:none}}
 
 .header-bg-art {
@@ -697,6 +697,8 @@ header {
 </style>
 <link rel="stylesheet" href="tour.css">
 <script defer src="tour.js"></script>
+<meta name="google" content="notranslate">
+<meta name="robots" content="notranslate">
 </head>
 <body>
 <div class="app-shell">
@@ -1914,17 +1916,30 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
   }
 
   const PUBLIC_THEMES = new Set(Object.keys(CAT_META).filter(k => k !== 'all' && k !== 'saved'));
+  function languageDestination(lang){
+    const destinations={ru:location.protocol==='file:'?'index.html':'./',en:'en.html',kk:'kk.html'};
+    if(!Object.prototype.hasOwnProperty.call(destinations,lang)) return null;
+    const currentRoute = state.drawerId ? 'film='+state.drawerId : PUBLIC_THEMES.has(state.tab) ? 'theme='+state.tab : '';
+    const target=new URL(destinations[lang],window.location.href);
+    target.search='';target.hash=currentRoute;
+    return target;
+  }
   function updateLanguageLinks(){
-    const route = state.drawerId ? 'film='+state.drawerId : PUBLIC_THEMES.has(state.tab) ? 'theme='+state.tab : '';
     document.querySelectorAll('[data-cv-lang]').forEach(a=>{
-      const destinations={ru:location.protocol==='file:'?'index.html':'./',en:'en.html',kk:'kk.html'};
-      const target=new URL(destinations[a.dataset.cvLang],location.href);
-      target.search='';target.hash=route;a.href=target.href;
+      const target=languageDestination(a.dataset.cvLang);
+      if(target) a.href=target.href;
     });
   }
   document.querySelectorAll('[data-cv-lang]').forEach(a=>{
-    a.addEventListener('pointerenter',updateLanguageLinks);a.addEventListener('focus',updateLanguageLinks);
-    a.addEventListener('click',()=>updateLanguageLinks());
+    a.addEventListener('click',e=>{
+      const target=languageDestination(e.currentTarget.dataset.cvLang);
+      if(!target) return;
+      e.currentTarget.href=target.href;
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+      e.preventDefault();
+      e.stopPropagation();
+      if(window.location.href!==target.href) window.location.assign(target.href);
+    });
   });
 
   function directLink(kind, value) {
