@@ -64,6 +64,14 @@ header {
   z-index: 50; /* чтобы выпадающий список был поверх фильтров и карточек ниже */
 }
 
+
+  .cv-language-nav{position:absolute;right:20px;top:17px;z-index:20;display:inline-flex;align-items:center;gap:3px;padding:4px;background:rgba(7,14,26,.86);border:1px solid #37556a;border-radius:10px;backdrop-filter:blur(8px)}
+  .cv-language-nav a{min-width:36px;text-align:center;color:var(--text-soft);font-size:.78rem;font-weight:700;text-decoration:none;padding:7px 8px;border-radius:6px;line-height:1;transition:background .15s ease,color .15s ease}
+  .cv-language-nav a[aria-current="page"]{color:#eaffff;background:#174c5c;box-shadow:inset 0 0 0 1px #33a2bd}
+  .cv-language-nav a:hover,.cv-language-nav a:focus-visible{color:white;background:#1b3851;outline:1px solid var(--cyan)}
+  @media(max-width:700px){.cv-language-nav{position:static;align-self:flex-end;margin-bottom:0}.cv-language-nav a{padding:8px 10px}}
+  @media(prefers-reduced-motion:reduce){.cv-language-nav a{transition:none}}
+
 .header-bg-art {
   display: none !important;
 }
@@ -677,6 +685,7 @@ header {
 <div class="app-shell">
   <!-- Hero Header -->
   <header class="site-header">
+    <nav class="cv-language-nav" aria-label="Язык сайта"><a data-cv-lang="kk" href="kk.html" lang="kk" title="Қазақша">KZ</a><a data-cv-lang="ru" href="./" lang="ru" title="Русский" aria-current="page">RU</a><a data-cv-lang="en" href="en.html" lang="en" title="English">EN</a></nav>
     <svg class="header-bg-art" viewBox="0 0 470 290" fill="none" aria-hidden="true">
       <defs>
         <radialGradient id="bhGlow" cx="50%" cy="50%" r="50%">
@@ -1418,6 +1427,7 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
     }).join('');
     bar.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => { state.tab = b.dataset.tab; render(); }));
 
+    updateLanguageLinks();
     const wtCount = state.watched.size;
     const pct = Math.round((wtCount / CATALOG.length) * 100);
     document.getElementById('progress-label').textContent = `Просмотрено: ${wtCount} из ${CATALOG.length} • ${pct}%`;
@@ -1776,6 +1786,7 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
     const it = CATALOG.find(x => x.id === id);
     if (!it) return;
     state.drawerId = id;
+    updateLanguageLinks();
     document.getElementById('d-title').textContent = it.title;
     document.getElementById('d-orig').textContent = `${it.orig} • ${it.yearDisplay} • ${it.format}${it.status ? ' • ' + it.status : ''}`;
     const fav = state.saved.has(id), wt = state.watched.has(id), rat = state.ratings[id] || 0, note = state.notes[id] || '';
@@ -1846,7 +1857,7 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
     document.querySelectorAll('[data-sim]').forEach(b => b.addEventListener('click', () => openDrawer(Number(b.dataset.sim))));
     document.getElementById('drawer-ov').classList.add('open');
   }
-  function closeDrawer() { document.getElementById('drawer-ov').classList.remove('open'); state.drawerId = null; }
+  function closeDrawer() { document.getElementById('drawer-ov').classList.remove('open'); state.drawerId = null; updateLanguageLinks(); }
 
   function copyText(txt, okMsg = 'Скопировано!') {
     const ta = document.createElement('textarea');
@@ -1860,6 +1871,19 @@ const STATIC_POSTERS = { /* ВСТАВЬ СЮДА JSON-КЭШ ПОСТЕРОВ *
   }
 
   const PUBLIC_THEMES = new Set(Object.keys(CAT_META).filter(k => k !== 'all' && k !== 'saved'));
+  function updateLanguageLinks(){
+    const route = state.drawerId ? 'film='+state.drawerId : PUBLIC_THEMES.has(state.tab) ? 'theme='+state.tab : '';
+    document.querySelectorAll('[data-cv-lang]').forEach(a=>{
+      const destinations={ru:location.protocol==='file:'?'index.html':'./',en:'en.html',kk:'kk.html'};
+      const target=new URL(destinations[a.dataset.cvLang],location.href);
+      target.search='';target.hash=route;a.href=target.href;
+    });
+  }
+  document.querySelectorAll('[data-cv-lang]').forEach(a=>{
+    a.addEventListener('pointerenter',updateLanguageLinks);a.addEventListener('focus',updateLanguageLinks);
+    a.addEventListener('click',()=>updateLanguageLinks());
+  });
+
   function directLink(kind, value) {
     const base = location.protocol === 'http:' || location.protocol === 'https:' ? new URL(location.href) : new URL('https://kairatkzai.github.io/chronoverse/');
     base.search = ''; base.hash = '';
