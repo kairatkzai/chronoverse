@@ -693,6 +693,10 @@ header {
 }
 
 #manual-copy-dialog::backdrop{background:rgba(2,6,23,.78);backdrop-filter:blur(4px)}
+  th.cv-sort { padding-block:0 }
+  .cv-sort button { font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;padding:0 2px;min-height:44px;cursor:pointer }
+  .cv-sort button:is(:hover,:focus-visible,[aria-pressed=true]) { color:var(--cyan) }
+  .cv-sort span { display:inline-block;width:1em }
 </style>
 <link rel="stylesheet" href="tour.css">
 <script defer src="tour.js"></script>
@@ -820,10 +824,13 @@ header {
     <select id="sort-select" class="ctrl-select" title="Sort">
       <option value="default">Sort: default order</option>
       <option value="kp-desc">Highest Kinopoisk first</option>
+      <option value="kp-asc">Lowest Kinopoisk first</option>
       <option value="imdb-desc">Highest IMDb first</option>
+      <option value="imdb-asc">Lowest IMDb first</option>
       <option value="year-desc">Newest first</option>
       <option value="year-asc">Oldest first</option>
       <option value="mind-desc">Most complex first</option>
+      <option value="mind-asc">Least complex first</option>
       <option value="title-asc">Alphabetical (A–Z)</option>
     </select>
     <button type="button" id="btn-ost" class="btn">🎵 Soundtrack picks</button>
@@ -1438,12 +1445,14 @@ const STATIC_POSTERS = { /* INSERT POSTER JSON CACHE HERE */ };
       return true;
     });
 
-    if (state.sort === 'kp-desc') list.sort((a,b) => b.kp - a.kp);
-    else if (state.sort === 'imdb-desc') list.sort((a,b) => b.imdb - a.imdb);
-    else if (state.sort === 'year-desc') list.sort((a,b) => b.year - a.year);
-    else if (state.sort === 'year-asc') list.sort((a,b) => a.year - b.year);
-    else if (state.sort === 'mind-desc') list.sort((a,b) => b.mind - a.mind || b.kp - a.kp);
-    else if (state.sort === 'title-asc') list.sort((a,b) => a.title.localeCompare(b.title, 'en'));
+    const [field, direction] = state.sort.split('-');
+    if (['year','mind','kp','imdb'].includes(field)) {
+      list.sort((a,b) => {
+        if (a[field] == null || b[field] == null) return Number(a[field] == null) - Number(b[field] == null);
+        const delta = (a[field] - b[field]) * (direction === 'asc' ? 1 : -1);
+        return delta || (field === 'mind' ? b.kp - a.kp : 0);
+      });
+    } else if (state.sort === 'title-asc') list.sort((a,b) => a.title.localeCompare(b.title, 'en'));
     return list;
   }
 
@@ -1581,12 +1590,23 @@ const STATIC_POSTERS = { /* INSERT POSTER JSON CACHE HERE */ };
   storyDialog.addEventListener('close',()=>{storyContent.innerHTML='';storyActive=null;document.getElementById('d-story-map')?.focus();});
 
   function renderTable(list) {
+    const [field, direction] = state.sort.split('-');
+    function sortable(columns) {
+      const order = columns[field] ? ' aria-sort="' + (direction === 'asc' ? 'ascending' : 'descending') + '"' : '';
+      const buttons = Object.entries(columns).map(([key,label]) => {
+        const active = field === key;
+        const next = key + (active && direction === 'desc' ? '-asc' : '-desc');
+        const hint = document.querySelector('#sort-select option[value="' + next + '"]').textContent;
+        return `<button type="button" data-order="${key}" title="${esc(hint)}" aria-pressed="${active}">${label} <span aria-hidden="true">${active ? (direction === 'asc' ? '↑' : '↓') : '↕'}</span></button>`;
+      });
+      return '<th scope="col" class="cv-sort"' + order + '>' + buttons.join(' / ') + '</th>';
+    }
     return `<div class="table-wrap"><table><thead><tr>
       <th style="text-align:center">#</th>
       <th>Film, series or anime</th>
-      <th>Year</th>
-      <th>KP / IMDb</th>
-      <th>Complexity</th>
+      ${sortable({year:'Year'})}
+      ${sortable({kp:'KP',imdb:'IMDb'})}
+      ${sortable({mind:'Complexity'})}
       <th>Director / Cast</th>
       <th>Tropes</th>
       <th>Your lists</th>
@@ -2349,6 +2369,18 @@ const STATIC_POSTERS = { /* INSERT POSTER JSON CACHE HERE */ };
   document.getElementById('decade-filter').addEventListener('change', e => { state.decade = e.target.value; render(); });
   document.getElementById('mind-filter').addEventListener('change', e => { state.mind = e.target.value; render(); });
   document.getElementById('trope-filter').addEventListener('change', e => { state.tropeSelect = e.target.value; render(); });
+  document.getElementById('content-area').addEventListener('click', e => {
+    const button = e.target.closest('button[data-order]');
+    if (!button) return;
+    const key = button.dataset.order;
+    const left = button.closest('.table-wrap').scrollLeft;
+    const select = document.getElementById('sort-select');
+    select.value = key + (state.sort === key + '-desc' ? '-asc' : '-desc');
+    select.dispatchEvent(new Event('change'));
+    const replacement = document.querySelector('button[data-order="' + key + '"]');
+    replacement.closest('.table-wrap').scrollLeft = left;
+    replacement.focus({preventScroll:true});
+  });
   document.getElementById('sort-select').addEventListener('change', e => { state.sort = e.target.value; render(); });
   document.getElementById('btn-ost').addEventListener('click', () => { state.ostOnly = !state.ostOnly; render(); });
   document.getElementById('btn-hide-wt').addEventListener('click', () => { state.hideWatched = !state.hideWatched; render(); });
